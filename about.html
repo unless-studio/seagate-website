@@ -269,7 +269,8 @@
     {name: 'Nato Surmanidze', role: 'Executive Fleet Operator', phone: '+995 577 75 00 52', email: 'n.surmanidze@seagate.ge'},
     {name: 'Daiana Varshanidze', role: 'Executive Fleet Operator', phone: '+995 557 35 20 35', email: 'd.varshanidze@seagate.ge'},
     {name: 'Nargiz Abashidze', role: 'Financial Manager', phone: '+995 555 75 40 45', email: 'accounts@seagate.ge'},
-    ...Array.from({length: 2}, () => ({name: 'Team member', role: 'Role', bio: '', photo: '', slot: true}))
+    {name: 'Rusudan Diasamidze', role: '', phone: '+996 697 761 792'},
+    ...Array.from({length: 1}, () => ({name: 'Team member', role: 'Role', bio: '', photo: '', slot: true}))
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('people').innerHTML = people.map(p => `
