@@ -49,6 +49,10 @@
 .teamphoto img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;border-radius:6px}
 .people{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
 .people ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.people .away{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 10px;border-radius:999px;background:#f1f1ef;color:var(--mute);font-size:13px;font-weight:500;vertical-align:1px}
+.people .away::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a227}
+.people li.off .name{color:#8a8a87}
+.people li.off .contact a{color:var(--mute)}
 .people li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
 .people li .name,.people li img{transition:transform .5s cubic-bezier(.2,.7,.1,1),color .3s}
 .people li:hover .name{transform:translateX(10px);color:var(--blue)}
@@ -264,7 +268,7 @@
   const people = [
     {name: 'Irakli Pharsenadze', role: 'CEO', bio: 'Leads Georgian Sea Gate and its relationships with shipowners and partners.', photo: 'img/ceo.jpg', phone: '+995 577 54 55 06', email: 'i.parsenadze@seagate.ge'},
     {name: 'Lili Koridze', role: 'Executive Fleet Operator', phone: '+995 574 53 02 02', email: 'l.koridze@seagate.ge'},
-    {name: 'Tea Makharadze', role: 'Executive Fleet Operator', phone: '+995 577 40 03 23', email: 't.makharadze@seagate.ge'},
+    {name: 'Tea Makharadze', role: 'Executive Fleet Operator', status: 'On leave', phone: '+995 577 40 03 23', email: 't.makharadze@seagate.ge'},
     {name: 'Nato Surmanidze', role: 'Executive Fleet Operator', phone: '+995 577 75 00 52', email: 'n.surmanidze@seagate.ge'},
     {name: 'Daiana Varshanidze', role: 'Executive Fleet Operator', phone: '+995 557 35 20 35', email: 'd.varshanidze@seagate.ge'},
     {name: 'Nargiz Abashidze', role: 'Financial Manager', phone: '+995 555 75 40 45', email: 'accounts@seagate.ge'},
@@ -273,9 +277,9 @@
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('people').innerHTML = people.map(p => `
-    <li${p.slot ? ' class="slot"' : ''}>
+    <li${p.slot ? ' class="slot"' : p.status ? ' class="off"' : ''}>
       ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<div class="ph" aria-hidden="true">${p.slot ? '' : esc(p.name.split(' ').map(w => w[0]).join(''))}</div>`}
-      <div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.role)}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}${p.phone || p.email ? `<p class="contact">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s+/g, ''))}">${esc(p.phone)}</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</p>` : ''}</div>
+      <div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.role)}${p.status ? `<span class="away">${esc(p.status)}</span>` : ''}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}${p.phone || p.email ? `<p class="contact">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s+/g, ''))}">${esc(p.phone)}</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</p>` : ''}</div>
     </li>`).join('');
 }
 </script>
