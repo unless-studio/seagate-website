@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply — Georgian Sea Gate</title>
+<meta name="claude:search" content="Online seafarer job application for a crewing agency, split into eight steps: personal details, next of kin, education and employers, documents, certificates, STCW and training, sea service and uploads. Applicants fill in their details, upload a CV and photo, review everything and send it by email. Clean black and white form with a blue accent and a step list on the side.">
+<meta name="description" content="Apply online to Georgian Sea Gate: personal details, documents, certificates, sea service and uploads in one application.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ahead{padding:clamp(36px,6vw,80px) clamp(20px,4vw,56px) clamp(36px,5vw,64px);margin:clamp(16px,2vw,24px) 0 clamp(32px,4vw,56px);border-radius:10px}
+.ahead h1{font-size:clamp(44px,7vw,104px)}
+.ahead .sub{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:24px;align-items:end}
+.ahead .sub p{margin:0;max-width:52ch}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:clamp(64px,8vw,120px)}
+.side{position:sticky;top:100px}
+.side ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.side li button{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;font:500 15.5px var(--font);color:var(--mute);cursor:pointer;min-height:48px}
+.side li button span{font-size:13px}
+.side li button:hover{color:var(--ink)}
+.side li.on button{color:var(--ink)}
+.side li.on button span{color:var(--blue)}
+.side li.done button span::after{content:" ✓";color:var(--blue)}
+.side .meter{height:3px;background:var(--line);margin-top:18px;border-radius:3px;overflow:hidden}
+.side .meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.side small{display:block;margin-top:10px;color:var(--mute);font-size:13.5px}
+.side .clear{margin-top:14px;background:none;border:0;padding:6px 0;font:500 14px var(--font);color:var(--mute);text-decoration:underline;cursor:pointer}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:66px;z-index:5;background:#fff;padding:8px 0;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);border-bottom:1px solid var(--line)}
+  .side ol{display:flex;overflow-x:auto;border:0;gap:6px;scroll-snap-type:x mandatory}
+  .side li{flex:none;scroll-snap-align:start}
+  .side li button{display:flex;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;white-space:nowrap}
+  .side li.on button{border-color:var(--ink)}
+  .side .meter{margin-top:8px}.side small,.side .clear{display:none}
+}
+
+.step{display:none}
+.step.on{display:block;animation:stepIn .5s cubic-bezier(.2,.7,.1,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.drop{transition:border-color .2s,background .2s}
+.drop:hover{border-color:var(--ink)}
+.vsl{transition:border-color .2s}
+.vsl:focus-within{border-color:var(--blue)}
+.step>h2{font-size:clamp(32px,4vw,52px);margin-bottom:10px}
+.step>.hint{color:var(--mute);margin-bottom:28px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin-bottom:12px}
+.fields .full{grid-column:1/-1}
+.f{display:block;font-size:14.5px;font-weight:500}
+.f>input,.f>select,.f>.choice{display:flex;margin-top:7px}
+.f>input,.f>select{display:block}
+.f .err{display:block;margin-top:5px}
+.f em{font-style:normal;color:var(--blue)}
+.f small{font-weight:400;color:var(--mute);margin-left:4px}
+input,select,textarea{font:16px/1.35 var(--font);color:var(--ink);background:#fff;border:1px solid #cfcfcb;border-radius:6px;padding:11px 13px;min-height:48px;width:100%}
+input:hover,select:hover{border-color:#9a9a96}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.bad input,.bad select,input.bad{border-color:#c62828;background:#fff7f7}
+.err{color:#c62828;font-size:13.5px;font-weight:500}
+h3.sub{font-size:20px;margin:36px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+
+/* document grids: header row on wide screens, labelled cards on narrow */
+.tbl{border-top:1px solid var(--ink);margin-bottom:8px}
+.tr{display:grid;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tr.h{font-size:13.5px;color:var(--mute);font-weight:500;padding:10px 0 8px}
+.tr .lab{font-weight:500;font-size:15px}
+.tr label{display:block}
+.tr label span{display:none;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.c3{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) repeat(3,minmax(0,1fr))}
+.c2{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
+@media(max-width:700px){
+  .tr.h{display:none}
+  .tr{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:16px 0}
+  .tr .lab{grid-column:1/-1}
+  .tr label span{display:block}
+}
+
+/* sea service */
+.vsl{border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.vsl .vh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:500}
+.vsl .vh button{background:none;border:0;color:var(--mute);font:500 14px var(--font);text-decoration:underline;cursor:pointer;min-height:40px}
+.vsl .fields{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0}
+.vsl .f{font-size:13px}
+@media(max-width:900px){.vsl .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1.5px dashed #bdbdb9;border-radius:8px;background:none;font:500 15.5px var(--font);cursor:pointer;color:var(--ink)}
+.add:hover{border-color:var(--blue);color:var(--blue)}
+
+/* choices */
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:10px;border:1px solid #cfcfcb;border-radius:999px;padding:0 18px;min-height:46px;cursor:pointer;font-weight:500;font-size:15px}
+.choice input{width:18px;min-height:18px;height:18px;accent-color:var(--blue)}
+.choice label:has(input:checked){border-color:var(--blue);color:var(--blue)}
+
+/* uploads */
+.drop{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid #cfcfcb;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.drop .ic{width:64px;height:64px;border-radius:6px;background:var(--wash);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:12px;text-align:center}
+.drop .ic img{width:100%;height:100%;object-fit:cover}
+.drop b{display:block;font-weight:500}
+.drop .fn{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.drop .pick{position:relative;overflow:hidden}
+.drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.drop .btn{min-height:44px;padding:0 18px;font-size:15px}
+.drop.has{border-color:var(--blue)}
+.drop.bad{border-color:#c62828;background:#fff7f7}
+@media(max-width:560px){.drop{grid-template-columns:48px minmax(0,1fr)}.drop .ic{width:48px;height:48px}.drop .pick{grid-column:1/-1}.drop .btn{width:100%;justify-content:center}}
+.size{font-size:14px;color:var(--mute);margin:4px 0 24px}
+.size.over{color:#c62828;font-weight:500}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mute);margin:20px 0}
+.consent input{width:22px;height:22px;min-height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+
+/* review */
+.review{border-top:1px solid var(--ink);margin-top:8px}
+.review details{border-bottom:1px solid var(--line)}
+.review summary{display:flex;justify-content:space-between;gap:12px;padding:14px 0;cursor:pointer;font-weight:500;list-style:none;min-height:48px;align-items:center}
+.review summary::-webkit-details-marker{display:none}
+.review summary span{color:var(--mute);font-weight:400;font-size:14px}
+.review dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 16px;margin:0 0 16px;font-size:14.5px}
+.review dt{color:var(--mute)}.review dd{margin:0;overflow-wrap:anywhere}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.nav .btn[hidden]{display:none}
+#status{margin:16px 0 0;font-weight:500}
+#status.bad{color:#c62828}
+.saved{font-size:13.5px;color:var(--mute);margin-top:12px;min-height:20px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Georgian Sea Gate, home"><img src="img/mark.png" alt=""><span>Georgian Sea Gate</span></a>
+    <nav aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn blue" href="apply.html" aria-current="page">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ahead grad deep">
+    <div class="tag">Seafarer application</div>
+    <h1>Apply to sail with us</h1>
+    <div class="sub">
+      <p>Eight short steps. Fields marked <span style="color:#8fc7ff">*</span> are required. Your answers are saved on this device as you type, so you can come back and finish later.</p>
+    </div>
+  </section>
+
+  <div class="app">
+    <aside class="side">
+      <ol id="stepList"></ol>
+      <div class="meter"><i id="meter"></i></div>
+      <small id="meterText"></small>
+      <button type="button" class="clear" id="clearAll">Clear saved answers</button>
+    </aside>
+
+    <form id="app" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" id="subj" value="New seafarer application">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="next">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <!-- 1 -->
+      <section class="step" data-title="Personal details">
+        <h2>Personal details</h2>
+        <p class="hint">As written in your passport.</p>
+        <div class="fields">
+          <label class="f">First name <em>*</em><input name="First name" required autocomplete="given-name"></label>
+          <label class="f">Last name <em>*</em><input name="Last name" required autocomplete="family-name"></label>
+          <label class="f">Father’s name<input name="Father's name"></label>
+          <label class="f">Position applied for <em>*</em><input name="Position applied for" required list="ranks" placeholder="e.g. Second Officer"></label>
+          <label class="f">Date of birth <em>*</em><input name="Date of birth" type="date" required autocomplete="bday"></label>
+          <label class="f">Place of birth <em>*</em><input name="Place of birth" required></label>
+          <label class="f">Marital status <em>*</em><select name="Marital status" required><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></label>
+          <label class="f">Number of children<input name="Number of children" type="number" min="0" inputmode="numeric"></label>
+          <label class="f">Citizenship <em>*</em><input name="Citizenship" required value="Georgian"></label>
+          <label class="f">Address <em>*</em><input name="Address" required autocomplete="street-address"></label>
+          <label class="f">Email <em>*</em><input name="email" type="email" required autocomplete="email"></label>
+          <label class="f">Skype<input name="Skype"></label>
+          <label class="f">Mobile <em>*</em><input name="Mobile" type="tel" required autocomplete="tel"></label>
+          <label class="f">Home phone<input name="Phone" type="tel"></label>
+          <label class="f">Date of availability <em>*</em><input name="Date of availability" type="date" required></label>
+          <label class="f">Salary on last contract <small>USD per month</small><input name="Salary on last contract (USD)" type="number" min="0" inputmode="numeric"></label>
+        </div>
+        <datalist id="ranks"><option>Master</option><option>Chief Officer</option><option>Second Officer</option><option>Third Officer</option><option>Junior Officer</option><option>Chief Engineer</option><option>Second Engineer</option><option>Third Engineer</option><option>Fourth Engineer</option><option>Electro-Technical Officer</option><option>Pumpman</option><option>Bosun</option><option>Able Seaman</option><option>Ordinary Seaman</option><option>Fitter</option><option>Motorman</option><option>Oiler</option><option>Wiper</option><option>Chief Cook</option><option>Messman</option><option>Deck Cadet</option><option>Engine Cadet</option></datalist>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" data-title="Next of kin">
+        <h2>Next of kin</h2>
+        <p class="hint">The person we contact in an emergency while you are at sea.</p>
+        <div class="fields">
+          <label class="f">Full name <em>*</em><input name="Next of kin — name" required></label>
+          <label class="f">Relation <em>*</em><input name="Next of kin — relation" required placeholder="e.g. Wife, Father"></label>
+          <label class="f full">Address<input name="Next of kin — address"></label>
+          <label class="f">Date of birth<input name="Next of kin — date of birth" type="date"></label>
+          <label class="f">Mobile <em>*</em><input name="Next of kin — mobile" type="tel" required></label>
+          <label class="f">Home phone<input name="Next of kin — phone" type="tel"></label>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" data-title="Education and employers">
+        <h2>Education and employers</h2>
+        <p class="hint">Your maritime school and your two most recent employers.</p>
+        <div class="fields">
+          <label class="f full">Name of school<input name="School"></label>
+          <label class="f">From<input name="School — from" type="month"></label>
+          <label class="f">Till<input name="School — till" type="month"></label>
+          <label class="f full">Degree received<input name="Degree received"></label>
+        </div>
+        <h3 class="sub">Employers</h3>
+        <div class="fields">
+          <label class="f">Last employer<input name="Last employer"></label>
+          <label class="f">Phone<input name="Last employer — phone" type="tel"></label>
+          <label class="f">Second employer<input name="Second employer"></label>
+          <label class="f">Phone<input name="Second employer — phone" type="tel"></label>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" data-title="Documents">
+        <h2>Documents</h2>
+        <p class="hint">Fill in the documents you hold. Leave the others empty.</p>
+        <div class="tbl" data-grid="docs"></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" data-title="Certificates">
+        <h2>Certificates</h2>
+        <p class="hint">Certificates of competency, endorsements and courses. Leave empty any you don’t hold.</p>
+        <div class="tbl" data-grid="certs"></div>
+      </section>
+
+      <!-- 6 -->
+      <section class="step" data-title="STCW and training">
+        <h2>STCW and training</h2>
+        <p class="hint">Certificate number and expiry date for each course you hold.</p>
+        <h3 class="sub" style="margin-top:0;border:0;padding:0">STCW</h3>
+        <div class="tbl" data-grid="stcw"></div>
+        <h3 class="sub">Special training and health</h3>
+        <div class="tbl" data-grid="special"></div>
+        <h3 class="sub">Sizes and English</h3>
+        <div class="fields">
+          <label class="f">Clothes size<input name="Clothes size" placeholder="e.g. L, 52"></label>
+          <label class="f">Shoe size<input name="Shoe size" placeholder="e.g. 43"></label>
+          <label class="f">Height <small>cm</small><input name="Height (cm)" type="number" min="100" max="230" inputmode="numeric"></label>
+          <label class="f">Weight <small>kg</small><input name="Weight (kg)" type="number" min="30" max="200" inputmode="numeric"></label>
+          <div class="f full">English level <em>*</em>
+            <div class="choice" role="radiogroup" aria-label="English level">
+              <label><input type="radio" name="English level" value="Satisfactory" required>Satisfactory</label>
+              <label><input type="radio" name="English level" value="Good">Good</label>
+              <label><input type="radio" name="English level" value="Excellent">Excellent</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="step" data-title="Sea service">
+        <h2>Sea service</h2>
+        <p class="hint">At least your last 10 years, most recent vessel first.</p>
+        <div id="vessels"></div>
+        <button type="button" class="add" id="addVsl">+ Add another vessel</button>
+        <h3 class="sub">Experience summary</h3>
+        <div class="fields">
+          <label class="f">Years in rank <small>seagoing, without vacation</small><input name="Years in rank" type="number" min="0" step="0.1"></label>
+          <label class="f">Years as watch officer<input name="Years as watch officer" type="number" min="0" step="0.1"></label>
+          <label class="f">Years on tankers up to 30,000 DWT<input name="Years on tankers ≤30,000 DWT" type="number" min="0" step="0.1"></label>
+          <label class="f">Years on tankers 30,000–70,000 DWT<input name="Years on tankers 30,000–70,000 DWT" type="number" min="0" step="0.1"></label>
+          <label class="f">Years on tankers over 70,000 DWT<input name="Years on tankers ≥70,000 DWT" type="number" min="0" step="0.1"></label>
+          <label class="f">Years on all types of tanker<input name="Years on all tankers" type="number" min="0" step="0.1"></label>
+          <label class="f full">Marlin test result<input name="Marlin test result" placeholder="e.g. 82%, March 2026"></label>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="step" data-title="Uploads and send">
+        <h2>Uploads and send</h2>
+        <p class="hint">PDF, Word or photos. All files together must be under 10 MB.</p>
+        <div id="drops"></div>
+        <p class="size" id="sizeText"></p>
+        <h3 class="sub" style="margin-top:8px">Check your answers</h3>
+        <div class="review" id="review"></div>
+        <label class="consent"><input type="checkbox" name="Consent" value="Agreed" id="consent" required>I confirm these details are true, and I agree that Georgian Sea Gate may store them and share them with prospective employers to find me a position at sea. <em style="color:var(--blue);font-style:normal">*</em></label>
+      </section>
+
+      <div class="nav">
+        <button type="button" class="btn ghost" id="back">Back</button>
+        <button type="button" class="btn" id="fwd">Continue</button>
+        <button type="submit" class="btn blue" id="send" hidden>Send application</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="saved" id="saved" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="foot grad deep" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div><p class="big">Questions about applying? <a href="mailto:info@seagate.ge">info@seagate.ge</a></p></div>
+      <div><h4>Office</h4><p>5 Chavchavadze Street<br>Batumi Plaza, 3rd floor, B312<br>Batumi 6010, Georgia</p></div>
+      <div><h4>Phone</h4><ul><li><a href="tel:+995577545506">+995 577 545 506</a></li><li><a href="tel:+995574540909">+995 574 540 909</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Batumi+Plaza+5+Chavchavadze+Street+Batumi">Map</a></li><li><a href="#" data-facebook>Facebook</a></li></ul></div>
+    </div>
+    <div class="base"><img src="img/logo-white.png" alt="Georgian Sea Gate"><span>© 2009–<span data-year>2026</span> Georgian Sea Gate Ltd. Seamen crewing company, Batumi.</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+// ===== Settings =====
+// The inbox that receives applications. Uses FormSubmit (free): the first application
+// triggers a confirmation email to this address that must be approved once.
+const APPLY_EMAIL = '';            // e.g. 'cv@seagate.ge'
+const MAX_TOTAL_MB = 10;           // FormSubmit's limit for all attachments together
+const DRAFT_KEY = 'gsg-application-v1';
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const form = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ===== Document grids (from the Excel form) =====
+const grids = {
+  docs: {cols: ['No.', 'Issued', 'Valid until'], types: ['text', 'date', 'date'], cls: 'c3',
+    rows: ['Civil passport', 'Seaman’s passport', 'Travel passport', 'Flag state documents']},
+  certs: {cols: ['Grade', 'No.', 'Issued', 'Valid until'], types: ['text', 'text', 'date', 'date'], cls: 'c4',
+    rows: ['National license', 'National license endorsement', 'GMDSS', 'GMDSS endorsement', 'BTM / BRM / ERM', 'Ship handling', 'Radar observer', 'ARPA', 'ECDIS', 'AMOS-W', 'SSO / DSD / ASD', 'Risk assessment and incident investigation', 'USA visa', 'COVID vaccination']},
+  stcw: {cols: ['No.', 'Valid until'], types: ['text', 'date'], cls: 'c2',
+    rows: ['Basic training A-VI/1-4', 'Advanced fire fighting A-VI/3', 'Survival craft and rescue boats A-VI/2-1', 'Medical first aid A-VI/4-1']},
+  special: {cols: ['No.', 'Valid until'], types: ['text', 'date'], cls: 'c2',
+    rows: ['Oil tanker familiarization', 'Oil tanker advanced', 'Chemical tanker familiarization', 'Chemical tanker advanced', 'Gas tanker familiarization', 'Gas tanker advanced', 'COW / IGS', 'Medical care A-VI/4-2', 'Health certificate', 'Yellow fever']}
+};
+$$('[data-grid]').forEach(el => {
+  const g = grids[el.dataset.grid];
+  el.innerHTML = `<div class="tr h ${g.cls}" aria-hidden="true"><span></span>${g.cols.map(c => `<span>${c}</span>`).join('')}</div>` +
+    g.rows.map(r => `<div class="tr ${g.cls}"><div class="lab">${esc(r)}</div>${g.cols.map((c, i) =>
+      `<label><span>${c}</span><input name="${esc(r)} — ${c}" type="${g.types[i]}" aria-label="${esc(r)}, ${c}"></label>`).join('')}</div>`).join('');
+});
+
+// ===== Sea service rows =====
+const vslFields = [['Vessel name', 'text'], ['Company', 'text'], ['Flag', 'text'], ['Vessel type', 'text'], ['DWT / GRT', 'text'], ['Engine', 'text'], ['BHP', 'text'], ['Rank', 'text'], ['Signed on', 'date'], ['Signed off', 'date']];
+let vslCount = 0;
+const vessels = $('#vessels');
+function addVessel() {
+  vslCount++;
+  const n = vslCount;
+  const d = document.createElement('div');
+  d.className = 'vsl'; d.dataset.n = n;
+  d.innerHTML = `<div class="vh"><span>Vessel ${n}</span>${n > 1 ? '<button type="button">Remove</button>' : ''}</div>
+    <div class="fields">${vslFields.map(([l, t]) => `<label class="f">${l}<input name="Vessel ${n} — ${l}" type="${t}"${t === 'text' && l === 'Vessel type' ? ' list="vtypes"' : ''}></label>`).join('')}</div>`;
+  vessels.append(d);
+  d.querySelector('.vh button')?.addEventListener('click', () => { d.remove(); renumber(); save(); });
+  return d;
+}
+function renumber() {
+  const rows = $$('.vsl');
+  rows.forEach((row, i) => {
+    const n = i + 1;
+    row.dataset.n = n;
+    row.querySelector('.vh span').textContent = 'Vessel ' + n;
+    row.querySelectorAll('input').forEach(inp => { inp.name = inp.name.replace(/^Vessel \d+/, 'Vessel ' + n); });
+  });
+  vslCount = rows.length;
+}
+document.body.insertAdjacentHTML('beforeend', '<datalist id="vtypes"><option>Crude oil tanker</option><option>Product tanker</option><option>Chemical tanker</option><option>LNG carrier</option><option>LPG carrier</option><option>Bulk carrier</option><option>Container ship</option><option>General cargo</option><option>Ro-Ro</option><option>Reefer</option></datalist>');
+$('#addVsl').addEventListener('click', () => { addVessel().querySelector('input').focus(); save(); });
+
+// ===== Uploads =====
+const uploads = [
+  {name: 'Photo', label: 'Passport-style photo', hint: 'JPG or PNG, face clearly visible', accept: 'image/*', photo: true},
+  {name: 'CV', label: 'CV', hint: 'Required. PDF or Word', accept: '.pdf,.doc,.docx,image/*', required: true},
+  {name: 'Marlin test report', label: 'Marlin test report', hint: 'If you have one', accept: '.pdf,.doc,.docx,image/*'},
+  {name: 'Appraisal report', label: 'Appraisal report', hint: 'From your last vessel, if available', accept: '.pdf,.doc,.docx,image/*'},
+  {name: 'Other documents', label: 'Other documents', hint: 'Certificates or passport scans, several files allowed', accept: '.pdf,.doc,.docx,image/*', multiple: true}
+];
+$('#drops').innerHTML = uploads.map((u, i) => `
+  <div class="drop" data-i="${i}">
+    <div class="ic">${u.photo ? 'Photo' : 'File'}</div>
+    <div><b>${u.label}${u.required ? ' <em style="color:var(--blue);font-style:normal">*</em>' : ''}</b><span class="fn">${u.hint}</span></div>
+    <div class="pick"><span class="btn ghost">Choose file${u.multiple ? 's' : ''}</span><input type="file" name="${u.multiple ? 'attachment_other[]' : 'attachment_' + u.name.replace(/\W+/g, '_')}" accept="${u.accept}"${u.multiple ? ' multiple' : ''} aria-label="${u.label}"></div>
+  </div>`).join('');
+const fileInputs = $$('#drops input[type=file]');
+const fmtMB = b => (b / 1048576).toFixed(1) + ' MB';
+function totalBytes() { return fileInputs.reduce((s, i) => s + [...i.files].reduce((a, f) => a + f.size, 0), 0); }
+function updateSize() {
+  const t = totalBytes(), el = $('#sizeText');
+  el.textContent = `Total attached: ${fmtMB(t)} of ${MAX_TOTAL_MB} MB`;
+  el.classList.toggle('over', t > MAX_TOTAL_MB * 1048576);
+}
+fileInputs.forEach((inp, i) => inp.addEventListener('change', () => {
+  const box = inp.closest('.drop'), u = uploads[i], files = [...inp.files];
+  box.classList.toggle('has', files.length > 0); box.classList.remove('bad');
+  box.querySelector('.fn').textContent = files.length ? files.map(f => `${f.name} (${fmtMB(f.size)})`).join(', ') : u.hint;
+  const ic = box.querySelector('.ic');
+  if (u.photo && files[0]) { const url = URL.createObjectURL(files[0]); ic.innerHTML = `<img src="${url}" alt="Your photo">`; }
+  else if (!u.photo) ic.textContent = files.length ? '✓' : 'File';
+  updateSize(); buildReview();
+}));
+updateSize();
+
+// ===== Steps =====
+const steps = $$('.step');
+let cur = 0;
+$('#stepList').innerHTML = steps.map((s, i) => `<li><button type="button" data-go="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${s.dataset.title}</button></li>`).join('');
+const done = new Set();
+
+function fieldsIn(step) { return [...step.querySelectorAll('input,select,textarea')].filter(el => el.type !== 'hidden' && el.type !== 'file'); }
+function invalidIn(step) {
+  const bad = [];
+  step.querySelectorAll('[required]').forEach(el => {
+    if (el.type === 'file') return;
+    if (el.type === 'radio') { if (!step.querySelector(`input[name="${CSS.escape(el.name)}"]:checked`) && !bad.some(b => b.name === el.name)) bad.push(el); return; }
+    if (el.type === 'checkbox') { if (!el.checked) bad.push(el); return; }
+    if (!el.value.trim() || !el.checkValidity()) bad.push(el);
+  });
+  if (step === steps[steps.length - 1]) {
+    const cv = fileInputs[1];
+    if (!cv.files.length) { cv.closest('.drop').classList.add('bad'); bad.push(cv); }
+  }
+  return bad;
+}
+function mark(step) {
+  step.querySelectorAll('.f').forEach(f => f.classList.remove('bad'));
+  step.querySelectorAll('.err').forEach(e => e.remove());
+  const bad = invalidIn(step);
+  bad.forEach(el => {
+    const f = el.closest('.f'); if (!f) return;
+    f.classList.add('bad');
+    if (!f.querySelector('.err')) f.insertAdjacentHTML('beforeend', `<span class="err">${el.type === 'email' && el.value ? 'Enter a valid email address' : 'Required'}</span>`);
+  });
+  return bad;
+}
+function show(i, focus) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  steps.forEach((s, k) => s.classList.toggle('on', k === cur));
+  $$('#stepList li').forEach((li, k) => { li.classList.toggle('on', k === cur); li.classList.toggle('done', done.has(k) && k !== cur); });
+  $('#back').style.visibility = cur ? 'visible' : 'hidden';
+  $('#fwd').hidden = cur === steps.length - 1;
+  $('#send').hidden = cur !== steps.length - 1;
+  $('#meter').style.width = ((cur + 1) / steps.length * 100) + '%';
+  $('#meterText').textContent = `Step ${cur + 1} of ${steps.length}`;
+  $('#status').textContent = '';
+  if (cur === steps.length - 1) buildReview();
+  $$('#stepList li')[cur]?.scrollIntoView({block: 'nearest', inline: 'center'});
+  if (focus) { const top = form.getBoundingClientRect().top + scrollY - 110; scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  try { sessionStorage.setItem(DRAFT_KEY + '-step', cur); } catch {}
+}
+$('#fwd').addEventListener('click', () => {
+  const bad = mark(steps[cur]);
+  if (bad.length) { $('#status').className = 'bad'; $('#status').textContent = 'Please complete the fields marked in red.'; bad[0].focus(); return; }
+  done.add(cur); show(cur + 1, true);
+});
+$('#back').addEventListener('click', () => show(cur - 1, true));
+$('#stepList').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(+b.dataset.go, true); });
+form.addEventListener('input', e => { const f = e.target.closest('.f.bad'); if (f && e.target.value) { f.classList.remove('bad'); f.querySelector('.err')?.remove(); } });
+
+// ===== Review =====
+function buildReview() {
+  const out = steps.slice(0, -1).map((s, i) => {
+    const seen = new Set();
+    const rows = fieldsIn(s).filter(el => {
+      if (el.type === 'radio') { if (seen.has(el.name) || !el.checked) return false; seen.add(el.name); }
+      return el.value && el.value.trim() && !(el.type === 'radio' && !el.checked);
+    }).map(el => `<dt>${esc(el.name)}</dt><dd>${esc(el.value)}</dd>`);
+    const miss = invalidIn(s).length;
+    return `<details${miss ? ' open' : ''}><summary>${String(i + 1).padStart(2, '0')}  ${s.dataset.title}<span>${miss ? `${miss} required missing` : rows.length + ' answers'}</span></summary>${rows.length ? `<dl>${rows.join('')}</dl>` : '<p class="muted" style="font-size:14.5px">Nothing filled in.</p>'}<p><button type="button" class="btn ghost" style="min-height:40px;font-size:14px" data-edit="${i}">Edit this step</button></p></details>`;
+  });
+  const files = fileInputs.flatMap(i => [...i.files].map(f => f.name));
+  out.push(`<details><summary>Files<span>${files.length} attached</span></summary>${files.length ? `<dl>${files.map(f => `<dt>File</dt><dd>${esc(f)}</dd>`).join('')}</dl>` : '<p class="muted" style="font-size:14.5px">No files yet.</p>'}</details>`);
+  $('#review').innerHTML = out.join('');
+}
+$('#review').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) show(+b.dataset.edit, true); });
+
+// ===== Draft saving (this device only, files are not saved) =====
+let t;
+function save() {
+  clearTimeout(t);
+  t = setTimeout(() => {
+    const data = {vessels: vslCount, v: {}};
+    form.querySelectorAll('input,select,textarea').forEach(el => {
+      if (el.type === 'file' || el.type === 'hidden' || el.name === '_honey') return;
+      if (el.type === 'radio') { if (el.checked) data.v[el.name] = el.value; return; }
+      if (el.type === 'checkbox') { data.v[el.name] = el.checked; return; }
+      if (el.value) data.v[el.name] = el.value;
+    });
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); $('#saved').textContent = 'Saved on this device at ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) + '. Files must be attached again if you leave the page.'; } catch {}
+  }, 400);
+}
+function restore() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch {}
+  const n = Math.max(3, data?.vessels || 0);
+  for (let i = 0; i < n; i++) addVessel();
+  if (!data) return;
+  form.querySelectorAll('input,select,textarea').forEach(el => {
+    if (!(el.name in data.v)) return;
+    if (el.type === 'radio') el.checked = data.v[el.name] === el.value;
+    else if (el.type === 'checkbox') el.checked = !!data.v[el.name];
+    else el.value = data.v[el.name];
+  });
+  $('#saved').textContent = 'Your saved answers were restored. Files must be attached again.';
+}
+restore();
+form.addEventListener('input', save);
+form.addEventListener('change', save);
+$('#clearAll').addEventListener('click', () => {
+  if (!$('#clearAll').dataset.sure) { $('#clearAll').dataset.sure = 1; $('#clearAll').textContent = 'Click again to erase everything'; return; }
+  try { localStorage.removeItem(DRAFT_KEY); } catch {}
+  form.reset(); vessels.innerHTML = ''; vslCount = 0; for (let i = 0; i < 3; i++) addVessel();
+  fileInputs.forEach(i => i.dispatchEvent(new Event('change')));
+  done.clear(); delete $('#clearAll').dataset.sure; $('#clearAll').textContent = 'Clear saved answers';
+  $('#saved').textContent = 'Saved answers cleared.'; show(0, true);
+});
+
+let startAt = 0;
+try { startAt = +(sessionStorage.getItem(DRAFT_KEY + '-step') || 0); } catch {}
+show(startAt, false);
+
+// ===== Submit =====
+form.addEventListener('submit', e => {
+  const st = $('#status');
+  st.className = 'bad';
+  for (let i = 0; i < steps.length; i++) {
+    const bad = mark(steps[i]);
+    if (bad.length) { e.preventDefault(); if (i !== cur) show(i, true); st.textContent = `Step ${i + 1}, ${steps[i].dataset.title}, has required fields missing.`; bad[0].focus?.(); return; }
+  }
+  if (totalBytes() > MAX_TOTAL_MB * 1048576) { e.preventDefault(); st.textContent = `Your files add up to ${fmtMB(totalBytes())}. Please keep them under ${MAX_TOTAL_MB} MB, for example by sending PDFs instead of large photos.`; return; }
+  if (!APPLY_EMAIL) { e.preventDefault(); st.textContent = 'The application form is not connected to an inbox yet, so nothing was sent. Please email your documents to info@seagate.ge for now.'; return; }
+  const first = form.elements['First name'].value.trim(), last = form.elements['Last name'].value.trim(), pos = form.elements['Position applied for'].value.trim();
+  $('#subj').value = `Application: ${first} ${last} — ${pos}`;
+  $('#next').value = new URL('thanks.html', location.href).href;
+  form.action = 'https://formsubmit.co/' + encodeURIComponent(APPLY_EMAIL);
+  st.className = ''; st.textContent = 'Sending your application…';
+  $('#send').disabled = true;
+});
+}
+</script>
+</body>
+</html>

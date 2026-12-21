@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgian Sea Gate</title>
+<meta name="claude:search" content="Home page of a maritime crewing agency in Batumi, in a clean black and white style with one blue accent. Full-screen grainy blue gradient that blooms open, with the logo in a frosted glass pill and a large white headline, company figures, what the agency does for shipowners and seafarers, the CEO's message and links to apply. Minimal Swiss-style corporate website.">
+<meta name="description" content="Georgian Sea Gate is a licensed crewing agency in Batumi, Georgia, placing qualified seafarers on foreign-flagged vessels since 2009.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ghero{position:relative;min-height:calc(100svh - 78px);display:flex;flex-direction:column;color:#fff;overflow:hidden;isolation:isolate;background:#fff}
+.ghero .sky{position:absolute;inset:0;z-index:-1;pointer-events:none;--fade:clamp(170px,28vh,300px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - var(--fade)),rgba(0,0,0,.93) calc(100% - var(--fade)*.78),rgba(0,0,0,.75) calc(100% - var(--fade)*.56),rgba(0,0,0,.45) calc(100% - var(--fade)*.36),rgba(0,0,0,.18) calc(100% - var(--fade)*.17),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - var(--fade)),rgba(0,0,0,.93) calc(100% - var(--fade)*.78),rgba(0,0,0,.75) calc(100% - var(--fade)*.56),rgba(0,0,0,.45) calc(100% - var(--fade)*.36),rgba(0,0,0,.18) calc(100% - var(--fade)*.17),transparent 100%)}
+.ghero .glow{position:absolute;left:calc(var(--hx,.5)*100%);top:calc(var(--hy,.5)*100%);width:min(46vw,620px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;filter:blur(50px);background:radial-gradient(closest-side,rgba(130,192,255,.55),rgba(60,157,255,.25) 55%,transparent 100%);opacity:0;transition:opacity 1.2s ease}
+.ghero.hover .glow{opacity:1}
+.ghero .layer{position:absolute;inset:0;will-change:transform}
+.ghero .c{position:absolute;border-radius:50%;filter:blur(42px)}
+.ghero .c1{left:50%;top:52%;width:min(80vw,1140px);aspect-ratio:1.25;translate:-50% -50%;background:radial-gradient(closest-side,#011a38 0,#023f7e 22%,#0559b0 40%,#0566c8 54%,rgba(5,102,200,.72) 68%,rgba(5,102,200,.22) 86%,transparent 100%)}
+.ghero .c2{left:14%;top:30%;width:min(30vw,420px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0))}
+.ghero .c3{left:50%;bottom:-38%;width:150vw;height:80%;translate:-50% 0;background:radial-gradient(closest-side,#034a92 0,rgba(5,102,200,.9) 42%,transparent 100%)}
+.ghero .c4{left:88%;top:6%;width:min(40vw,560px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0))}
+
+.ghero .grain{position:absolute;inset:0;opacity:.6;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ghero .center{flex:1;display:grid;place-items:center;text-align:center;padding-top:clamp(24px,5vh,56px)}
+.ghero .pill{font-size:clamp(17px,1.5vw,22px);min-height:clamp(56px,6.4vw,80px);padding:0 clamp(26px,3vw,42px);gap:14px}
+.ghero .pill img{height:clamp(26px,2.6vw,36px);width:auto}
+.ghero h1{font-size:clamp(44px,7vw,118px);line-height:.94;max-width:13ch;margin:clamp(20px,4vh,40px) auto 0}
+.ghero .base{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding-bottom:calc(clamp(110px,18vh,200px) + 8px)}
+.ghero .base p{max-width:40ch;margin:0;color:#e6f2ff;font-size:clamp(16px,1.3vw,19px)}
+.ghero .base .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* the reveal: cloud blooms from the centre, then the logo, headline and buttons arrive */
+.motion .ghero .c1{animation:bloom 2.4s cubic-bezier(.2,.7,.1,1) both,breathe 9s 2.4s ease-in-out infinite alternate}
+.motion .ghero .c3{animation:rise 2.2s .25s cubic-bezier(.2,.7,.1,1) both}
+.motion .ghero .c2,.motion .ghero .c4{animation:glow 2s .6s ease both}
+.motion .ghero .grain{animation:glow 1.6s .2s ease both}
+.motion .ghero .pill{animation:arrive 1.2s .9s cubic-bezier(.2,.7,.1,1) both}
+.motion .ghero h1 .w>span{transition-delay:calc(1.15s + var(--i,0) * 70ms)}
+.motion .ghero .base{animation:arrive 1.1s 1.7s cubic-bezier(.2,.7,.1,1) both}
+@keyframes bloom{from{scale:.12;opacity:0;filter:blur(90px)}60%{opacity:1}to{scale:1;opacity:1;filter:blur(42px)}}
+@keyframes breathe{from{scale:1}to{scale:1.07}}
+@keyframes rise{from{transform:translateY(45%);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{from{opacity:0}to{opacity:1}}
+@keyframes arrive{from{opacity:0;transform:translateY(22px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:760px){.ghero .c1{width:150vw;top:48%}.ghero .c3{height:60%;bottom:-25%}.ghero .base{flex-direction:column;align-items:center}}
+.qreveal{position:relative;height:280vh;background:#fff}
+.qstage{position:sticky;top:0;height:100svh;overflow:hidden}
+.qreveal .band{position:absolute;inset:0;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:42.9svh}
+.bcerts{width:100%;max-width:var(--max);padding:0 var(--pad);color:#fff;opacity:var(--p3,0);transform:translateY(calc(24px - var(--p3,0) * 24px))}
+.bhead{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;flex-wrap:wrap;padding-bottom:clamp(26px,5vh,52px);border-bottom:1px solid rgba(255,255,255,.3)}
+.bhead p{margin:0;font-size:clamp(22px,2.4vw,36px);line-height:1.1;letter-spacing:-.03em;max-width:26ch;color:#fff}
+.bhead .btn{min-height:46px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);padding-top:clamp(28px,6vh,68px);text-align:center}
+.bgrid .lg{height:clamp(48px,6.4vh,64px);display:flex;align-items:center;justify-content:center;margin-bottom:clamp(12px,2vh,20px)}
+.bgrid .lg img{max-height:100%;width:auto}
+.bgrid .lg img.mta{background:#fff;border-radius:50%;padding:3px}
+.bgrid .lg img.sai{height:clamp(20px,2.4vw,28px)}
+.bgrid .lg .ml{font-weight:500;font-size:clamp(15px,1.3vw,19px);line-height:1.1;letter-spacing:-.01em}
+.bgrid b{display:block;font-weight:500;font-size:clamp(14px,1.1vw,16px)}
+.bgrid .by{display:block;font-size:clamp(13px,1vw,15px);color:#dbe9f8;margin-top:2px}
+@media(max-width:700px){.bhead p{font-size:19px}.bhead .btn{min-height:40px;padding:0 16px;font-size:14px}.bgrid{gap:10px}.bgrid .by{display:none}.bgrid b{font-size:12.5px}}
+.qreveal .band::before{background:radial-gradient(50% 60% at 20% 100%,#03468a,transparent 70%),radial-gradient(40% 50% at 85% 60%,#3d9eff,transparent 70%)}
+.qreveal .panel{position:absolute;left:0;right:0;top:0;height:78%;background:#fff;display:flex;align-items:center;text-align:center;transform:translateY(calc(var(--p3,0) * -45%));box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.qreveal .panel .wrap{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;text-align:left}
+.qphoto{position:relative;margin:0;height:min(62svh,640px);aspect-ratio:4/5;max-width:100%;border-radius:6px;overflow:hidden;background:var(--wash)}
+.qphoto img{width:100%;height:100%;object-fit:cover;object-position:center 100%;transform-origin:50% 100%;clip-path:inset(0 calc(100% - var(--co,1) * 100%) 0 0);transform:scale(calc(1.25 - var(--co,1) * .25))}
+.qphoto::after{content:"";position:absolute;inset:0;background:var(--blue);clip-path:inset(0 calc(100% - var(--ci,1) * 100%) 0 calc(var(--co,1) * 100%))}
+.qreveal .tag{justify-content:flex-start;margin-bottom:clamp(18px,3vh,32px)}
+.qtext{text-wrap:pretty;margin:0;max-width:30ch;font-size:clamp(28px,3.4vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:400}
+.qtext .qw{color:#cfcfcb;transition:color .35s ease}
+.qtext .qw.on{color:var(--ink)}
+.qtext b{font-weight:500}
+.qtext b .qw.on{color:var(--blue)}
+.qreveal cite{display:block;margin-top:clamp(18px,3vh,32px);font-style:normal;font-size:15px;color:var(--mute)}
+.qreveal.still{height:auto}
+.qreveal.still .qstage{position:relative;height:auto}
+.qreveal.still .panel{position:relative;height:auto;transform:none;padding:clamp(72px,10vw,140px) 0}
+.qreveal.still .band{position:relative;height:auto;padding:clamp(72px,10vw,140px) 0}
+@media(max-width:760px){.qreveal .band{padding-top:40.7svh}.qreveal .panel{height:74%}.qreveal .panel .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.qphoto{height:20svh}.qtext{max-width:none;font-size:clamp(21px,5.6vw,28px)}}
+.cta.sea{position:relative;overflow:hidden;background:#0a2540}
+.cta.sea video,.cta.sea .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta.sea::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,47,90,.82),rgba(5,102,200,.45))}
+.cta.sea .wrap{position:relative;z-index:2}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.vcard{position:relative;margin-top:clamp(28px,4vw,48px);border-radius:8px;aspect-ratio:4/3.4}
+.vcard .pill{position:absolute;left:var(--x);top:var(--y);transform:translateY(-50%)}
+@media(max-width:560px){.vcard .pill{font-size:16px;min-height:46px;padding:0 20px}}
+.intro .lead{font-size:clamp(22px,2.2vw,30px);line-height:1.25;letter-spacing:-.02em;max-width:none}
+.vnow{position:absolute;left:6%;top:7%;color:var(--ink);z-index:1}
+.vnow b{display:block;font-size:15px;font-weight:500;color:var(--blue);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.vnow span{display:block;font-size:clamp(32px,3.6vw,56px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.vnow.swap span{animation:arrive .7s cubic-bezier(.2,.7,.1,1) both}
+.vdots{position:absolute;left:6%;bottom:7%;display:flex;gap:6px;z-index:1}
+.vdots i{display:block;width:22px;height:2px;border-radius:2px;background:rgba(255,255,255,.4);transition:width .5s cubic-bezier(.2,.7,.1,1),background .3s}
+.vdots i.on{width:48px;background:#fff}
+.vcard.grad::before{translate:0 var(--cy,0%);transition:translate 1.4s cubic-bezier(.2,.7,.1,1)}
+@media(min-width:821px){
+  .what{align-items:start}
+  .what>div:first-child{position:sticky;top:110px}
+  .what .vcard{aspect-ratio:auto;height:min(50vh,460px)}
+  .what .rows>div{min-height:clamp(240px,42vh,420px);grid-template-columns:minmax(0,1fr);grid-template-areas:'n' 'h' 'p';align-content:center;gap:16px}
+  .what .rows h3{font-size:clamp(36px,4vw,60px)}
+  .what .rows p{max-width:44ch;font-size:18px}
+  .what.live .rows>div>*{opacity:.25;transition:opacity .5s ease}
+  .what.live .rows>div.on>*{opacity:1}
+}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+.whs .head{flex-direction:column;align-items:center;text-align:center;gap:16px;padding-top:clamp(36px,8vh,88px);margin-bottom:clamp(36px,8vh,88px)}
+.whs .lead{font-size:clamp(22px,2.2vw,30px);line-height:1.25;letter-spacing:-.02em;max-width:30ch;margin:0 auto}
+.whs .tag{margin-bottom:18px}
+.whs .card{width:clamp(320px,56vw,820px);height:min(54vh,580px);padding:clamp(24px,3vw,44px)}
+.whs .card .big{position:absolute;top:clamp(16px,2vw,28px);right:clamp(20px,3vw,40px);font-size:clamp(80px,12vw,200px);font-weight:500;letter-spacing:-.06em;line-height:.85;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.7)}
+.whs .card h3{font-size:clamp(32px,4vw,60px)}
+.whs .card p{max-width:44ch;font-size:clamp(15.5px,1.2vw,18px)}
+.whs .card .btn{align-self:flex-start;margin-top:24px}
+.whs .card.light{color:var(--ink)}
+.whs .card.light .big{-webkit-text-stroke-color:rgba(10,10,10,.28)}
+.whs .card.light p{color:var(--mute);opacity:1}
+.whs .bar{height:2px;background:var(--line);margin-top:clamp(20px,3vh,36px);border-radius:2px;overflow:hidden}
+.whs .bar i{display:block;height:100%;background:var(--blue);transform-origin:left;transform:scaleX(var(--p,0))}
+.hs.native.whs .bar{display:none}
+.hs.native.whs .card{width:min(84vw,440px);height:min(72vh,520px)}
+.whs .card.team img{object-position:center 30%;transform:scale(calc(1.3 - var(--p,1) * .3));transition:none}
+.whs .card.team::after{background:linear-gradient(180deg,rgba(4,22,40,.15) 30%,rgba(4,47,90,.8))}
+.hs.native.whs .card.team img{transform:none}
+.trust{display:flex;align-items:center;gap:clamp(24px,5vw,72px);flex-wrap:wrap;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust span{color:var(--mute);font-size:15px}
+.trust img{height:52px;width:auto}
+.trust .ml{font-weight:500;font-size:18px;line-height:1.1;letter-spacing:-.01em}
+.trust img.sai{height:26px}
+.trust a{margin-left:auto;color:var(--blue);font-weight:500;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Georgian Sea Gate, home"><img src="img/mark.png" alt=""><span>Georgian Sea Gate</span></a>
+    <nav aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn blue" href="apply.html">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="ghero" id="hero" aria-label="Introduction">
+  <div class="sky" aria-hidden="true">
+    <div class="layer" data-depth="18"><div class="c c3"></div></div>
+    <div class="layer" data-depth="40"><div class="c c1"></div></div>
+    <div class="layer" data-depth="-24"><div class="c c2"></div></div>
+    <div class="layer" data-depth="-12"><div class="c c4"></div></div>
+    <div class="glow"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="wrap center">
+    <div>
+      <h1>Qualified crew for the world’s fleets</h1>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>A licensed crewing agency in Batumi, placing Georgian seafarers on foreign-flagged tankers, bulk carriers and container ships since 2009.</p>
+    <div class="acts"><a class="btn glass" href="apply.html">Apply as a seafarer</a><a class="btn light" href="#contact">Request crew</a></div>
+  </div>
+</section>
+
+<section class="sec" id="figures" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="stats" aria-label="Company figures">
+      <div><b>2000<i>+</i></b><span>Seafarers employed</span></div>
+      <div><b>23</b><span>Vessels serviced</span></div>
+      <div><b>2</b><span>Global partners</span></div>
+      <div><b>8</b><span>Staff in Batumi</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="hs whs" aria-label="What we do">
+  <div class="pin">
+    <div class="wrap head">
+      <div>
+        <div class="tag">What we do</div>
+        <p class="lead">We connect qualified, motivated seafarers with vessel owners, and handle everything in between.</p>
+      </div>
+      <span class="count"><b>01</b> / 04</span>
+    </div>
+    <div class="track">
+      <article class="card grad light" style="--gx:80%;--gy:26%"><span class="n">01 Shipowners</span><span class="big">01</span><h3>Crew on request</h3><p>Tell us the vessel, ranks and joining date. We shortlist, verify documents and prepare crew to international convention standards.</p></article>
+      <article class="card grad rise"><span class="n">02 Seafarers</span><span class="big">02</span><h3>Work at sea</h3><p>Deck, engine and catering positions on tankers, bulk carriers and container ships run by established European companies.</p><a class="btn glass" href="apply.html">Apply as a seafarer</a></article>
+      <article class="card grad deep"><span class="n">03 Compliance</span><span class="big">03</span><h3>Licensed and certified</h3><p>Recognised by the Maritime Transport Agency of Georgia, MLC 2006 compliant and ISO 9001 certified since 2012.</p><a class="btn light" href="about.html#certificates">View certificates</a></article>
+      <article class="card img team"><img src="img/team.jpg" alt="The Georgian Sea Gate team in the Batumi office in front of a lit world map" loading="lazy"><span class="n">04 Our team</span><span class="big">04</span><h3>The people behind it</h3><p>Eight people in Batumi Plaza handle every application, from the first interview to the day a seafarer signs off.</p><a class="btn glass" href="about.html#team">Meet the team</a></article>
+    </div>
+    <div class="wrap"><div class="bar" aria-hidden="true"><i></i></div></div>
+  </div>
+</section>
+
+
+
+<section class="qreveal" id="quote" aria-label="A word from our CEO">
+  <div class="qstage">
+    <div class="band grad">
+      <div class="bcerts" aria-label="Certifications">
+        <div class="bhead">
+          <p>Certified and recognised by leading maritime authorities</p>
+          <a class="btn light" href="about.html#certificates">View certificates</a>
+        </div>
+        <div class="bgrid">
+          <div><div class="lg"><span class="ml">Classification Society<br>Maritime Lloyd</span></div><b>MLC 2006 compliance certificate</b><span class="by">Certified by Classification Society Maritime Lloyd</span></div>
+          <div><div class="lg"><img class="mta" src="img/mta.png" alt="Maritime Transport Agency of Georgia"></div><b>Recognition certificate for crewing</b><span class="by">Issued by the Maritime Transport Agency of Georgia</span></div>
+          <div><div class="lg"><img class="sai" src="img/sai.png" alt="Intertek SAI Global"></div><b>ISO 9001:2015 quality management</b><span class="by">Issued by Intertek SAI Global</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="wrap">
+        <figure class="qphoto"><img src="img/ceo.jpg" alt="Irakli Pharsenadze, CEO"></figure>
+        <div>
+        <div class="tag">A word from our CEO</div>
+        <blockquote class="qtext">“Our main mission is to <b>connect seafarers with vessel owners</b> for long-term, mutually beneficial partnerships. We welcome new collaborations with transport companies and sailors interested in reliable and professional&nbsp;cooperation.”</blockquote>
+        <cite>Irakli Pharsenadze, CEO of Georgian Sea Gate</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="foot grad deep" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="big">Need crew, or have a question? <a href="mailto:info@seagate.ge">info@seagate.ge</a></p>
+      </div>
+      <div><h4>Office</h4><p>5 Chavchavadze Street<br>Batumi Plaza, 3rd floor, B312<br>Batumi 6010, Georgia</p></div>
+      <div><h4>Phone</h4><ul><li><a href="tel:+995577545506">+995 577 545 506</a></li><li><a href="tel:+995574540909">+995 574 540 909</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="about.html">About</a></li><li><a href="apply.html">Apply</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Batumi+Plaza+5+Chavchavadze+Street+Batumi">Map</a></li><li><a href="#" data-facebook>Facebook</a></li></ul></div>
+    </div>
+    <div class="base"><img src="img/logo-white.png" alt="Georgian Sea Gate"><span>© 2009–<span data-year>2026</span> Georgian Sea Gate Ltd. Seamen crewing company, Batumi.</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video').forEach(v => {
+    if (still) { v.remove(); return; }
+    v.addEventListener('playing', () => 0);
+    v.querySelector('source')?.addEventListener('error', () => v.remove());
+    // play only while on screen, to save battery and data
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play?.().catch(() => {}); }
+      else v.pause();
+    }, {threshold: 0.05}).observe(v);
+  });
+}
+</script>
+<script>
+{
+  // What we do: the gradient card follows the row in view
+  const what = document.querySelector('.what');
+  if (what && 'IntersectionObserver' in window) {
+    const rows = [...what.querySelectorAll('.rows > div')];
+    const card = what.querySelector('.vcard'), now = what.querySelector('.vnow'), dots = [...what.querySelectorAll('.vdots i')];
+    const shift = ['0%', '-5%', '5%'];
+    let cur = -1;
+    const set = i => {
+      if (i === cur) return; cur = i;
+      rows.forEach((r, k) => r.classList.toggle('on', k === i));
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      card?.style.setProperty('--cy', shift[i] || '0%');
+      if (now) {
+        now.querySelector('b').textContent = `0${i + 1} / 0${rows.length}`;
+        now.querySelector('span').textContent = rows[i].querySelector('.n').textContent;
+        now.classList.remove('swap'); void now.offsetWidth; now.classList.add('swap');
+      }
+    };
+    what.classList.add('live');
+    set(0);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(rows.indexOf(e.target)); }), {rootMargin: '-45% 0px -45% 0px'});
+    rows.forEach(r => io.observe(r));
+  }
+}
+</script>
+<script>
+{
+  // Gradient hero: the cloud drifts toward the cursor and deepens as you scroll away
+  const hero = document.getElementById('hero');
+  const layers = [...hero.querySelectorAll('.layer')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let mx = 0, my = 0, tx = 0, ty = 0, sy = 0, raf = 0;
+    const draw = () => {
+      tx += (mx - tx) * .06; ty += (my - ty) * .06;
+      const r = hero.getBoundingClientRect(), s = Math.min(1, Math.max(0, -r.top / r.height));
+      layers.forEach(l => {
+        const d = +l.dataset.depth;
+        l.style.transform = `translate(${tx * d * 1.6}px, ${ty * d * 1.6 + s * d * 3}px) scale(${1 + s * .35 * Math.sign(d)})`;
+      });
+      hero.style.setProperty('--hx', (tx + .5).toFixed(4));
+      hero.style.setProperty('--hy', (ty + .5).toFixed(4));
+      raf = (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) ? requestAnimationFrame(draw) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; hero.classList.add('hover'); kick();
+    });
+    hero.addEventListener('pointerleave', () => { mx = my = 0; hero.classList.remove('hover'); kick(); });
+    addEventListener('scroll', kick, {passive: true});
+  }
+}
+</script>
+<script>
+{
+  // Quote reveal: words fill in, the photo opens inside the sentence, then the panel lifts to show the band
+  const q = document.getElementById('quote'), bq = q.querySelector('.qtext');
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { f.append(t); return; }
+        const sp = document.createElement('span'); sp.className = 'qw'; sp.textContent = t; f.append(sp);
+      });
+      c.replaceWith(f);
+    } else if (c.nodeType === 1 && !c.classList.contains('ph')) walk(c);
+  });
+  walk(bq);
+  const words = [...bq.querySelectorAll('.qw')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function draw() {
+    const r = q.getBoundingClientRect();
+    const raw = reduce ? 1 : clamp(-r.top / Math.max(1, q.offsetHeight - innerHeight));
+    const p1 = clamp(raw / .5), p2 = ease(clamp((raw - .08) / .22)), p3 = ease(clamp((raw - .62) / .33));
+    const lit = Math.round(p1 * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+    // blue curtain sweeps across the photo slot, then pulls away to the right uncovering the photo
+    q.style.setProperty('--ci', ease(clamp(p2 / .45)).toFixed(3));
+    q.style.setProperty('--co', ease(clamp((p2 - .5) / .5)).toFixed(3));
+    q.style.setProperty('--p2', p2.toFixed(3));
+    q.style.setProperty('--p3', p3.toFixed(3));
+  }
+  if (reduce) q.classList.add('still');
+  let t = 0;
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; draw(); }); }, {passive: true});
+  addEventListener('resize', draw);
+  draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Georgian Sea Gate</title>
+<meta name="claude:search" content="About page of a maritime crewing agency in Batumi: company history timeline, how crew placement works step by step, partner fleets with ship photos, the team with names and roles, and certificates that open as scans. Clean black and white layout with a blue accent.">
+<meta name="description" content="Company history, partner fleets, team and certificates of Georgian Sea Gate, a crewing agency in Batumi, Georgia.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ahero{padding:clamp(48px,8vw,120px) 0 clamp(56px,8vw,120px)}
+.ahero .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(32px,5vw,64px)}
+.ahero .lead{font-size:clamp(22px,2.2vw,30px);line-height:1.25;letter-spacing:-.02em;max-width:none}
+@media(max-width:820px){.ahero .cols{grid-template-columns:minmax(0,1fr)}}
+
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:40px}
+.time div{padding:22px 20px 0 0;position:relative}
+.time div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+.time b{display:block;font-size:clamp(34px,3.6vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;margin-bottom:12px}
+.time p{color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:40px}
+.steps div{padding:22px 20px 0 0}
+.steps div+div{padding-left:20px;border-left:1px solid var(--line)}
+.steps .n{display:block;color:var(--blue);font-weight:500;font-size:15px;margin-bottom:28px}
+.steps h3{margin-bottom:10px}
+.steps p{color:var(--mute);font-size:15.5px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div+div{border-left:0;padding-left:0}.steps div{border-bottom:1px solid var(--line);padding-bottom:12px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.partner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.partner img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.partner .kind{color:var(--blue);font-weight:500;font-size:15px;margin-bottom:14px}
+.partner h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin-bottom:16px}
+.partner p{color:var(--mute)}
+.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--ink);padding-top:18px;margin-top:8px}
+.fleet b{display:block;font-size:40px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.fleet span{font-size:14.5px;color:var(--mute)}
+@media(max-width:820px){.partner{grid-template-columns:minmax(0,1fr)}}
+
+.teamphoto img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;border-radius:6px}
+.people{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
+.people ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.people li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.people li .name,.people li img{transition:transform .5s cubic-bezier(.2,.7,.1,1),color .3s}
+.people li:hover .name{transform:translateX(10px);color:var(--blue)}
+.people li.slot:hover .name{color:#9a9a96}
+.people li:hover img{transform:scale(1.12)}
+.people li img,.people li .ph{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 30%;background:var(--wash)}
+.people .name{font-size:clamp(26px,3.2vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.people .role{color:var(--blue);font-weight:500;font-size:15px;margin-top:6px}
+.people .bio{color:var(--mute);font-size:15.5px;margin:8px 0 0}
+.people li.slot .name{color:#b9b9b6}
+.note{font-size:14px;color:var(--mute);border-left:2px solid var(--blue);padding-left:12px}
+@media(max-width:820px){.people{grid-template-columns:minmax(0,1fr)}}
+
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #fff3;margin-top:40px}
+.cert{padding:28px 24px 8px 0;display:flex;flex-direction:column;transition:background .3s}
+.cert:hover{background:#ffffff0a}
+.cert+.cert{padding-left:24px;border-left:1px solid #fff3}
+.cert .logo{height:64px;display:flex;align-items:center;margin-bottom:24px}
+.cert .logo img{max-height:64px;width:auto}
+.cert .logo .ml{font-weight:500;font-size:20px;line-height:1.1}
+.cert h3{margin-bottom:10px}
+.cert p{color:#b5b5b5;font-size:15.5px}
+.cert dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;margin:8px 0 24px}
+.cert dt{color:#8c8c8c}.cert dd{margin:0}
+.cert .btn{margin-top:auto;align-self:flex-start;min-height:44px}
+.hs .card.pc .big{position:absolute;top:clamp(16px,2vw,28px);right:clamp(20px,3vw,36px);font-size:clamp(80px,10vw,160px);font-weight:500;letter-spacing:-.06em;line-height:.85;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.7)}
+.hs .card.pc.light .big{-webkit-text-stroke-color:rgba(10,10,10,.28)}
+.hs .card.pc.light p{color:var(--mute);opacity:1}
+.hs .card.grad.deep p{color:#c3d1e0;opacity:1}
+.hs .card.pc{height:min(40vh,340px)}
+.hs.native .card.pc{height:min(44vh,320px)}
+.hs .card.pc .big{font-size:clamp(64px,7vw,110px)}
+@media(max-width:900px){.certs{grid-template-columns:minmax(0,1fr)}.cert+.cert{padding-left:0;border-left:0;border-top:1px solid #fff3}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Georgian Sea Gate, home"><img src="img/mark.png" alt=""><span>Georgian Sea Gate</span></a>
+    <nav aria-label="Main">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn blue" href="apply.html">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="ahero grad deep">
+  <div class="wrap">
+    <div class="tag">About us</div>
+    <h1>Crewing from Batumi since 2009</h1>
+    <div class="cols">
+      <p class="lead">Georgian Sea Gate is a crewing agency whose main goal is to employ Georgian seafarers on foreign vessels, and to give shipowners crew they can rely on.</p>
+      <div>
+        <p>Over years of hiring and manning crews we have built wide experience and a good reputation with our clients. We carry out professional selection and processing, so employers receive qualified, motivated personnel who meet international convention standards.</p>
+        <p>Our database holds applications from highly qualified seafarers and workers of many occupations, most with experience at well-known European companies. We can offer skilled crew for any position on board, and we are always open to new cooperation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Our story</h2>
+    <div class="time">
+      <div><b>2009</b><p>Georgian Sea Gate is founded in Batumi as a crewing agency for foreign vessels.</p></div>
+      <div><b>2012</b><p>Quality management system first certified to ISO 9001 for seafarer selection and crew manning.</p></div>
+      <div><b>2024</b><p>Assessed by Classification Society Maritime Lloyd as compliant with MLC 2006 Regulation 1.4.</p></div>
+      <div><b>2026</b><p>ISO 9001:2015 recertified by Intertek SAI Global and new recognition certificate from the Maritime Transport Agency.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hs" aria-label="How we place crew" style="background:var(--wash)">
+  <div class="pin">
+    <div class="wrap head">
+      <h2>How we place crew</h2>
+      <span class="count"><b>01</b> / 05</span>
+    </div>
+    <div class="track">
+      <article class="card pc light" style="background:#fff"><span class="n" style="color:var(--blue)">01</span><span class="big">01</span><h3>Request</h3><p>The shipowner sends vessel type, flag, ranks, contract length and joining port.</p></article>
+      <article class="card pc light grad" style="--gx:78%;--gy:30%"><span class="n">02</span><span class="big">02</span><h3>Selection</h3><p>We shortlist from our database and check sea service, references and competence.</p></article>
+      <article class="card pc grad rise"><span class="n">03</span><span class="big">03</span><h3>Documents</h3><p>Certificates, STCW courses, medicals and travel documents are verified and prepared.</p></article>
+      <article class="card pc blue"><span class="n">04</span><span class="big">04</span><h3>Joining</h3><p>We coordinate travel and brief the seafarer before they join the vessel.</p></article>
+      <article class="card pc grad deep"><span class="n">05</span><span class="big">05</span><h3>On contract</h3><p>We stay in contact with the seafarer and the owner’s office until sign-off.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 style="margin-bottom:clamp(32px,4vw,56px)">Partner fleets</h2>
+    <article class="partner">
+      <div class="zoom"><img class="photo" src="img/nord.jpg" alt="Container ship Nordtiger of Reederei NORD in port, photo from MarineTraffic" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover"></div>
+      <div>
+        <div class="kind">Container ships and bulk carriers</div>
+        <h3>Reederei NORD GmbH</h3>
+        <p>A family-owned ship owner and manager in Hamburg, founded in 1964 by the late Klaus E. Oldendorff, with 60 years in vessel trading and operation. The company focuses on dry tonnage, and we cooperate with it today.</p>
+        <div class="fleet">
+          <div><b>15</b><span>Container ships, 1,700–2,500 TEU</span></div>
+          <div><b>8</b><span>Handysize bulkers, 37,500–38,800 DWT</span></div>
+          <div><b>2</b><span>Ultramax bulkers, 62,000 DWT</span></div>
+        </div>
+      </div>
+    </article>
+    <article class="partner">
+      <div class="zoom"><img class="photo" src="img/tanker.jpg" alt="Chemical tanker at sea" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover"></div>
+      <div>
+        <div class="kind">Oil, chemical and gas tankers</div>
+        <h3>Chemtrans Crewmanagement GmbH</h3>
+        <p>A wholly owned subsidiary of Chemikalien Seetransport GmbH (CST), handling crewing since 2009. Our sailors have served on product and chemical tankers and on LNG and LPG carriers carrying crude oil and clean and dirty petroleum products.</p>
+        <div class="fleet">
+          <div><b>12</b><span>Panamax crude oil tankers</span></div>
+          <div><b>9</b><span>Chemical tankers</span></div>
+          <div><b>3</b><span>Product tankers and a bulk carrier</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="team" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:clamp(32px,4vw,56px)">Our team</h2>
+    <div class="teamphoto unveil" style="overflow:hidden;border-radius:6px"><img class="photo" src="img/team.jpg" alt="The Georgian Sea Gate team in the Batumi office in front of a lit world map" loading="lazy"></div>
+    <div class="people">
+      <div>
+        <p>Eight people in Batumi Plaza handle every application, from the first interview to the day a seafarer signs off.</p>
+        <p class="note">Grey names are empty slots for the rest of the team. Each needs a name, role, one or two sentences and a headshot.</p>
+      </div>
+      <ul id="people"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec grad deep" id="certificates">
+  <div class="wrap">
+    <h2>Licences and certificates</h2>
+    <p style="color:#b5b5b5;margin-top:20px">Open any certificate to see the original scan.</p>
+    <div class="certs">
+      <article class="cert">
+        <div class="logo"><img src="img/mta.png" alt="Maritime Transport Agency of Georgia emblem" style="background:#fff;border-radius:50%;padding:3px"></div>
+        <h3>Recognition certificate for crewing</h3>
+        <p>Recruitment and placement services under MLC 2006 and Article 9 of the Law of Georgia on the Labour of Seafarers.</p>
+        <dl><dt>Issued by</dt><dd>LEPL Maritime Transport Agency of Georgia</dd><dt>Number</dt><dd>RC-023/2026</dd><dt>Valid until</dt><dd>19 November 2031</dd></dl>
+        <button class="btn light" data-scan="img/cert-mta.jpg" data-title="Recognition certificate RC-023/2026">View certificate</button>
+      </article>
+      <article class="cert">
+        <div class="logo"><span class="ml">Classification Society<br>Maritime Lloyd</span></div>
+        <h3>MLC 2006 compliance</h3>
+        <p>Assessed on a voluntary basis against Regulation 1.4 of the Maritime Labour Convention.</p>
+        <dl><dt>Issued by</dt><dd>Classification Society Maritime Lloyd, Batumi</dd><dt>Number</dt><dd>MLC-N312024</dd><dt>Valid until</dt><dd>20 February 2027</dd></dl>
+        <button class="btn light" data-scan="img/cert-mlc.jpg" data-title="MLC 2006 certificate MLC-N312024">View certificate</button>
+      </article>
+      <article class="cert">
+        <div class="logo"><img src="img/sai.png" alt="SAI Global" style="max-height:30px"></div>
+        <h3>ISO 9001:2015</h3>
+        <p>Quality management for seafarer selection and crew manning for seagoing craft. Certified since 2012.</p>
+        <dl><dt>Issued by</dt><dd>Intertek SAI Global</dd><dt>Number</dt><dd>QEC29594</dd><dt>Valid until</dt><dd>30 March 2029</dd></dl>
+        <button class="btn light" data-scan="img/cert-iso.jpg" data-title="ISO 9001:2015 certificate QEC29594">View certificate</button>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="scan" id="scan"><div class="bar"><b></b><button type="button">Close</button></div><img alt=""></dialog>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Join our seafarers</h2>
+      <p style="margin-top:20px">Apply online with your documents, certificates and sea service in one place.</p>
+    </div>
+    <div class="acts"><a class="btn light" href="apply.html">Start your application</a></div>
+  </div>
+</section>
+
+<footer class="foot grad deep" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div><p class="big">Need crew, or have a question? <a href="mailto:info@seagate.ge">info@seagate.ge</a></p></div>
+      <div><h4>Office</h4><p>5 Chavchavadze Street<br>Batumi Plaza, 3rd floor, B312<br>Batumi 6010, Georgia</p></div>
+      <div><h4>Phone</h4><ul><li><a href="tel:+995577545506">+995 577 545 506</a></li><li><a href="tel:+995574540909">+995 574 540 909</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="apply.html">Apply</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Batumi+Plaza+5+Chavchavadze+Street+Batumi">Map</a></li><li><a href="#" data-facebook>Facebook</a></li></ul></div>
+    </div>
+    <div class="base"><img src="img/logo-white.png" alt="Georgian Sea Gate"><span>© 2009–<span data-year>2026</span> Georgian Sea Gate Ltd. Seamen crewing company, Batumi.</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  // Team list. Replace the empty slots with real names, roles, bios and photos (put photos in img/team/).
+  const people = [
+    {name: 'Irakli Pharsenadze', role: 'CEO', bio: 'Leads Georgian Sea Gate and its relationships with shipowners and partners.', photo: 'img/ceo.jpg'},
+    ...Array.from({length: 7}, () => ({name: 'Team member', role: 'Role', bio: '', photo: '', slot: true}))
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('people').innerHTML = people.map(p => `
+    <li${p.slot ? ' class="slot"' : ''}>
+      ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : '<div class="ph" aria-hidden="true"></div>'}
+      <div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.role)}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}</div>
+    </li>`).join('');
+}
+</script>
+</body>
+</html>
