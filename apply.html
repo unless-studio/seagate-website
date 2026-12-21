@@ -162,6 +162,7 @@ h3.sub{font-size:20px;margin:36px 0 14px;padding-top:20px;border-top:1px solid v
 
     <form id="app" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" id="subj" value="New seafarer application">
+      <input type="file" name="attachment_Application_PDF" id="pdfFile" hidden tabindex="-1" aria-hidden="true">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" id="next">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -169,7 +170,7 @@ h3.sub{font-size:20px;margin:36px 0 14px;padding-top:20px;border-top:1px solid v
       <!-- 1 -->
       <section class="step" data-title="Personal details">
         <h2>Personal details</h2>
-        <p class="hint">As written in your passport.</p>
+        <p class="hint">As written in your passport, in Latin letters.</p>
         <div class="fields">
           <label class="f">First name <em>*</em><input name="First name" required autocomplete="given-name"></label>
           <label class="f">Last name <em>*</em><input name="Last name" required autocomplete="family-name"></label>
@@ -287,6 +288,7 @@ h3.sub{font-size:20px;margin:36px 0 14px;padding-top:20px;border-top:1px solid v
         <div id="drops"></div>
         <p class="size" id="sizeText"></p>
         <h3 class="sub" style="margin-top:8px">Check your answers</h3>
+        <p style="margin:-4px 0 14px"><button type="button" class="btn ghost" id="dlPdf" style="min-height:42px;font-size:14.5px">Download a copy (PDF)</button></p>
         <div class="review" id="review"></div>
         <label class="consent"><input type="checkbox" name="Consent" value="Agreed" id="consent" required>I confirm these details are true, and I agree that Georgian Sea Gate may store them and share them with prospective employers to find me a position at sea. <em style="color:var(--blue);font-style:normal">*</em></label>
       </section>
@@ -320,7 +322,7 @@ h3.sub{font-size:20px;margin:36px 0 14px;padding-top:20px;border-top:1px solid v
 // ===== Settings =====
 // The inbox that receives applications. Uses FormSubmit (free): the first application
 // triggers a confirmation email to this address that must be approved once.
-const APPLY_EMAIL = '';            // e.g. 'cv@seagate.ge'
+const APPLY_EMAIL = 'cv@seagate.ge'; // inbox that receives applications
 const MAX_TOTAL_MB = 10;           // FormSubmit's limit for all attachments together
 const DRAFT_KEY = 'gsg-application-v1';
 
@@ -526,22 +528,145 @@ let startAt = 0;
 try { startAt = +(sessionStorage.getItem(DRAFT_KEY + '-step') || 0); } catch {}
 show(startAt, false);
 
+// ===== PDF of the application =====
+const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
+let libsReady;
+function loadLibs() {
+  if (!libsReady) libsReady = LIBS.reduce((p, src) => p.then(() => new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error('load ' + src)); document.head.append(sc);
+  })), Promise.resolve());
+  return libsReady;
+}
+const toData = blob => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+// The built-in PDF fonts cover Latin letters only
+const clean = v => String(v).replace(/≤/g, 'up to ').replace(/≥/g, 'over ').replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '?');
+const fmtDate = v => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(v); if (!m) return v; const d = new Date(+m[1], +m[2] - 1, +(m[3] || 1)); return d.toLocaleDateString('en-GB', m[3] ? {day: 'numeric', month: 'short', year: 'numeric'} : {month: 'short', year: 'numeric'}); };
+const val = el => el.type === 'date' || el.type === 'month' ? fmtDate(el.value) : el.value.trim();
+
+function collect() {
+  const sections = [];
+  steps.forEach(step => {
+    const title = step.dataset.title, simple = [], tables = [];
+    step.querySelectorAll('input,select,textarea').forEach(el => {
+      if (el.closest('.tbl') || el.closest('.vsl') || el.type === 'file' || el.type === 'hidden' || el.name === 'Consent') return;
+      if (el.type === 'radio') { if (el.checked) simple.push([el.name, el.value]); return; }
+      if (el.value && el.value.trim()) { const k = el.name.replace(/^Next of kin — /, '').replace(/ — /g, ', '); simple.push([k.charAt(0).toUpperCase() + k.slice(1), val(el)]); }
+    });
+    step.querySelectorAll('[data-grid]').forEach(t => {
+      const g = grids[t.dataset.grid], rows = [];
+      g.rows.forEach(r => {
+        const cells = g.cols.map(c => { const el = form.elements[`${r} — ${c}`]; return el ? val(el) : ''; });
+        if (cells.some(Boolean)) rows.push([r, ...cells]);
+      });
+      if (rows.length) tables.push({head: ['', ...g.cols], rows, label: step.querySelector(`[data-grid="${t.dataset.grid}"]`).previousElementSibling?.matches('h3') ? step.querySelector(`[data-grid="${t.dataset.grid}"]`).previousElementSibling.textContent : ''});
+    });
+    const vs = [...step.querySelectorAll('.vsl')].map(v => [...v.querySelectorAll('input')].map(val)).filter(r => r.some(Boolean));
+    if (vs.length) tables.push({head: vslFields.map(f => f[0]), rows: vs, label: 'Vessels, most recent first', small: true});
+    if (simple.length || tables.length) sections.push({title, simple, tables});
+  });
+  return sections;
+}
+
+async function buildPdf() {
+  await loadLibs();
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({unit: 'mm', format: 'a4'});
+  const W = 210, M = 16, BLUE = [5, 102, 200], INK = [10, 10, 10], MUTE = [110, 110, 110];
+  const f = form.elements, name = `${f['First name'].value.trim()} ${f['Last name'].value.trim()}`;
+  // header band
+  doc.setFillColor(...BLUE); doc.rect(0, 0, W, 26, 'F');
+  try { const logo = await toData(await (await fetch('img/mark-white.png')).blob()); doc.addImage(logo, 'PNG', M, 6.5, 13, 13); } catch {}
+  doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text('Georgian Sea Gate', M + 17, 12.5);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.text('Seafarer application', M + 17, 18);
+  doc.text(clean('Received ' + new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})), W - M, 15.5, {align: 'right'});
+  // applicant block, with photo when one was attached
+  let y = 40, photoW = 0;
+  const pf = fileInputs[0].files[0];
+  if (pf && /image\/(jpe?g|png)/.test(pf.type)) {
+    try { const img = await toData(pf); doc.addImage(img, pf.type.includes('png') ? 'PNG' : 'JPEG', W - M - 30, 32, 30, 38, undefined, 'FAST'); photoW = 34; } catch {}
+  }
+  doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text(clean(name), M, y);
+  doc.setTextColor(...BLUE); doc.setFontSize(13); doc.text(clean(f['Position applied for'].value.trim()), M, y + 8);
+  doc.setTextColor(...MUTE); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+  const facts = [['Available from', fmtDate(f['Date of availability'].value)], ['Email', f['email'].value.trim()], ['Mobile', f['Mobile'].value.trim()], ['Citizenship', f['Citizenship'].value.trim()]];
+  facts.forEach(([k, v], i) => { doc.text(clean(`${k}:  ${v}`), M, y + 16 + i * 5.2); });
+  y = Math.max(y + 16 + facts.length * 5.2 + 4, photoW ? 76 : 0);
+  // sections
+  const tableBase = {margin: {left: M, right: M}, styles: {font: 'helvetica', fontSize: 8.6, cellPadding: 1.6, textColor: INK, lineColor: [225, 225, 222], lineWidth: .2}, headStyles: {fillColor: [240, 244, 250], textColor: [40, 40, 40], fontStyle: 'bold'}, didParseCell: d => { if (typeof d.cell.raw === 'string') d.cell.text = [clean(d.cell.raw)]; }};
+  for (const sec of collect()) {
+    if (y > 260) { doc.addPage(); y = 20; }
+    doc.setDrawColor(...BLUE); doc.setLineWidth(.6); doc.line(M, y, W - M, y);
+    doc.setTextColor(...BLUE); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(clean(sec.title), M, y + 6); y += 9;
+    for (const t of sec.tables) {
+      if (t.label) { doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(clean(t.label), M, y + 3); y += 5; }
+      doc.autoTable({...tableBase, startY: y, head: [t.head], body: t.rows, theme: 'grid', styles: {...tableBase.styles, fontSize: t.small ? 7 : 8.4, cellPadding: t.small ? 1.1 : 1.5}, columnStyles: t.small ? {} : {0: {cellWidth: 58, fontStyle: 'bold'}}});
+      y = doc.lastAutoTable.finalY + 4;
+    }
+    if (sec.simple.length) {
+      doc.autoTable({...tableBase, startY: y, body: sec.simple, theme: 'plain', columnStyles: {0: {cellWidth: 62, textColor: MUTE}}, styles: {...tableBase.styles, lineWidth: 0}});
+      y = doc.lastAutoTable.finalY + 3;
+    }
+    y += 4;
+  }
+  // attached files
+  const files = fileInputs.flatMap((inp, i) => [...inp.files].map(fl => [uploads[i].label, fl.name]));
+  if (files.length) {
+    if (y > 250) { doc.addPage(); y = 20; }
+    doc.setDrawColor(...BLUE); doc.line(M, y, W - M, y);
+    doc.setTextColor(...BLUE); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('Attached files', M, y + 6);
+    doc.autoTable({...tableBase, startY: y + 9, body: files, theme: 'plain', columnStyles: {0: {cellWidth: 62, textColor: MUTE}}, styles: {...tableBase.styles, lineWidth: 0}});
+  }
+  // footer on every page
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...MUTE);
+    doc.text(clean(`${name}, ${f['Position applied for'].value.trim()}`), M, 289);
+    doc.text(`seagate.ge   Page ${i} of ${n}`, W - M, 289, {align: 'right'});
+  }
+  return {blob: doc.output('blob'), file: `Application - ${clean(name).replace(/[^\w .-]+/g, '')}.pdf`};
+}
+
+$('#dlPdf').addEventListener('click', async () => {
+  const b = $('#dlPdf'), t = b.textContent; b.disabled = true; b.textContent = 'Preparing PDF…';
+  try {
+    const {blob, file} = await buildPdf();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; document.body.append(a); a.click(); a.remove();
+  } catch (err) { $('#status').className = 'bad'; $('#status').textContent = 'The PDF could not be made. Check your connection and try again.'; }
+  b.disabled = false; b.textContent = t;
+});
+
 // ===== Submit =====
-form.addEventListener('submit', e => {
+// The email carries a short summary; the PDF and the applicant's files are attached.
+const EMAIL_FIELDS = ['_subject', '_template', '_next', '_honey', 'First name', 'Last name', 'Position applied for', 'email', 'Mobile', 'Date of availability', 'Citizenship'];
+let sending = false;
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending) return;
   const st = $('#status');
   st.className = 'bad';
   for (let i = 0; i < steps.length; i++) {
     const bad = mark(steps[i]);
-    if (bad.length) { e.preventDefault(); if (i !== cur) show(i, true); st.textContent = `Step ${i + 1}, ${steps[i].dataset.title}, has required fields missing.`; bad[0].focus?.(); return; }
+    if (bad.length) { if (i !== cur) show(i, true); st.textContent = `Step ${i + 1}, ${steps[i].dataset.title}, has required fields missing.`; bad[0].focus?.(); return; }
   }
-  if (totalBytes() > MAX_TOTAL_MB * 1048576) { e.preventDefault(); st.textContent = `Your files add up to ${fmtMB(totalBytes())}. Please keep them under ${MAX_TOTAL_MB} MB, for example by sending PDFs instead of large photos.`; return; }
-  if (!APPLY_EMAIL) { e.preventDefault(); st.textContent = 'The application form is not connected to an inbox yet, so nothing was sent. Please email your documents to info@seagate.ge for now.'; return; }
+  if (totalBytes() > MAX_TOTAL_MB * 1048576) { st.textContent = `Your files add up to ${fmtMB(totalBytes())}. Please keep them under ${MAX_TOTAL_MB} MB, for example by sending PDFs instead of large photos.`; return; }
+  if (!APPLY_EMAIL) { st.textContent = 'The application form is not connected to an inbox yet, so nothing was sent. Please email your documents to info@seagate.ge for now.'; return; }
+  sending = true; $('#send').disabled = true;
+  st.className = ''; st.textContent = 'Preparing your application…';
+  let pdf;
+  try { pdf = await buildPdf(); }
+  catch { sending = false; $('#send').disabled = false; st.className = 'bad'; st.textContent = 'Your application could not be prepared. Check your connection and try again.'; return; }
+  if (totalBytes() + pdf.blob.size > MAX_TOTAL_MB * 1048576) { sending = false; $('#send').disabled = false; st.className = 'bad'; st.textContent = `With the application PDF your files come to more than ${MAX_TOTAL_MB} MB. Please make your uploads smaller.`; return; }
+  const dt = new DataTransfer(); dt.items.add(new File([pdf.blob], pdf.file, {type: 'application/pdf'})); $('#pdfFile').files = dt.files;
   const first = form.elements['First name'].value.trim(), last = form.elements['Last name'].value.trim(), pos = form.elements['Position applied for'].value.trim();
   $('#subj').value = `Application: ${first} ${last} — ${pos}`;
   $('#next').value = new URL('thanks.html', location.href).href;
+  // only the summary fields and the files go into the email itself
+  form.querySelectorAll('input,select,textarea').forEach(el => { if (el.type !== 'file' && !EMAIL_FIELDS.includes(el.name)) el.disabled = true; });
   form.action = 'https://formsubmit.co/' + encodeURIComponent(APPLY_EMAIL);
-  st.className = ''; st.textContent = 'Sending your application…';
-  $('#send').disabled = true;
+  st.textContent = 'Sending your application…';
+  HTMLFormElement.prototype.submit.call(form);
+  // if the browser comes back to this page, make the form usable again
+  addEventListener('pageshow', () => { form.querySelectorAll(':disabled').forEach(el => { if (el.id !== 'send') el.disabled = false; }); sending = false; $('#send').disabled = false; }, {once: true});
 });
 }
 </script>
