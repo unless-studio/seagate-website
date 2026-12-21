@@ -59,6 +59,10 @@
 .people .role{color:var(--blue);font-weight:500;font-size:15px;margin-top:6px}
 .people .bio{color:var(--mute);font-size:15.5px;margin:8px 0 0}
 .people li.slot .name{color:#b9b9b6}
+.people .ph{display:grid;place-items:center;font-weight:500;font-size:20px;color:var(--blue)}
+.people .contact{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;font-size:15px}
+.people .contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.people .contact a:hover{color:var(--blue);border-color:var(--blue)}
 .note{font-size:14px;color:var(--mute);border-left:2px solid var(--blue);padding-left:12px}
 @media(max-width:820px){.people{grid-template-columns:minmax(0,1fr)}}
 
@@ -192,7 +196,7 @@
     <div class="people">
       <div>
         <p>Eight people in Batumi Plaza handle every application, from the first interview to the day a seafarer signs off.</p>
-        <p class="note">Grey names are empty slots for the rest of the team. Each needs a name, role, one or two sentences and a headshot.</p>
+        <p class="note">Grey names are empty slots for the remaining team members. Each needs a name, role, one or two sentences and a headshot.</p>
       </div>
       <ul id="people"></ul>
     </div>
@@ -260,13 +264,17 @@
   // Team list. Replace the empty slots with real names, roles, bios and photos (put photos in img/team/).
   const people = [
     {name: 'Irakli Pharsenadze', role: 'CEO', bio: 'Leads Georgian Sea Gate and its relationships with shipowners and partners.', photo: 'img/ceo.jpg'},
-    ...Array.from({length: 7}, () => ({name: 'Team member', role: 'Role', bio: '', photo: '', slot: true}))
+    {name: 'Lili Koridze', role: 'Executive Fleet Operator', phone: '+995 574 53 02 02', email: 'l.koridze@seagate.ge'},
+    {name: 'Tea Makharadze', role: 'Executive Fleet Operator', phone: '+995 577 40 03 23', email: 't.makharadze@seagate.ge'},
+    {name: 'Nato Surmanidze', role: 'Executive Fleet Operator', phone: '+995 577 75 00 52', email: 'n.surmanidze@seagate.ge'},
+    {name: 'Daiana Varshanidze', role: 'Executive Fleet Operator', phone: '+995 557 35 20 35', email: 'd.varshanidze@seagate.ge'},
+    ...Array.from({length: 3}, () => ({name: 'Team member', role: 'Role', bio: '', photo: '', slot: true}))
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('people').innerHTML = people.map(p => `
     <li${p.slot ? ' class="slot"' : ''}>
-      ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : '<div class="ph" aria-hidden="true"></div>'}
-      <div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.role)}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}</div>
+      ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<div class="ph" aria-hidden="true">${p.slot ? '' : esc(p.name.split(' ').map(w => w[0]).join(''))}</div>`}
+      <div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.role)}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}${p.phone || p.email ? `<p class="contact">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s+/g, ''))}">${esc(p.phone)}</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</p>` : ''}</div>
     </li>`).join('');
 }
 </script>
