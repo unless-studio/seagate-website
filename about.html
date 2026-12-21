@@ -196,7 +196,6 @@
     <div class="people">
       <div>
         <p>Eight people in Batumi Plaza handle every application, from the first interview to the day a seafarer signs off.</p>
-        <p class="note">Grey names are empty slots for the remaining team members. Each needs a name, role, one or two sentences and a headshot.</p>
       </div>
       <ul id="people"></ul>
     </div>
@@ -269,8 +268,8 @@
     {name: 'Nato Surmanidze', role: 'Executive Fleet Operator', phone: '+995 577 75 00 52', email: 'n.surmanidze@seagate.ge'},
     {name: 'Daiana Varshanidze', role: 'Executive Fleet Operator', phone: '+995 557 35 20 35', email: 'd.varshanidze@seagate.ge'},
     {name: 'Nargiz Abashidze', role: 'Financial Manager', phone: '+995 555 75 40 45', email: 'accounts@seagate.ge'},
-    {name: 'Rusudan Diasamidze', role: 'Head of Quality Development and Assurance Department', phone: '+996 697 76 17 92', email: 'info@seagate.ge'},
-    ...Array.from({length: 1}, () => ({name: 'Team member', role: 'Role', bio: '', photo: '', slot: true}))
+    {name: 'Rusudan Diasamidze', role: 'Head of Quality Development and Assurance Department', phone: '+995 597 76 17 92', email: 'info@seagate.ge'},
+    {name: 'Sulkhan Abashidze', role: 'Safety Officer', phone: '+995 599 56 56 36', email: 'info@seagate.ge'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('people').innerHTML = people.map(p => `
