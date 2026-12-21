@@ -68,6 +68,13 @@
 .people .contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .people .contact a:hover{color:var(--blue);border-color:var(--blue)}
 .note{font-size:14px;color:var(--mute);border-left:2px solid var(--blue);padding-left:12px}
+.people li.pre{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
+.people li.pre img,.people li.pre .ph{transform:scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.1,1) .15s,opacity .6s ease .15s}
+.people li.pre .contact{opacity:0;transition:opacity .7s ease .35s}
+.people li.pre.show{opacity:1;transform:none}
+.people li.pre.show img,.people li.pre.show .ph{transform:none;opacity:1}
+.people li.pre.show .contact{opacity:1}
+.people li.pre.show:hover img{transform:scale(1.12)}
 @media(max-width:820px){.people{grid-template-columns:minmax(0,1fr)}}
 
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #fff3;margin-top:40px}
@@ -268,7 +275,7 @@
   const people = [
     {name: 'Irakli Pharsenadze', role: 'CEO', bio: 'Leads Georgian Sea Gate and its relationships with shipowners and partners.', photo: 'img/team/irakli.jpg?v=lit', phone: '+995 577 54 55 06', email: 'i.parsenadze@seagate.ge'},
     {name: 'Daiana Varshanidze', role: 'Executive Fleet Operator', photo: 'img/team/daiana.jpg?v=lit', phone: '+995 557 35 20 35', email: 'd.varshanidze@seagate.ge'},
-    {name: 'Nato Surmanidze', role: 'Executive Fleet Operator', phone: '+995 577 75 00 52', email: 'n.surmanidze@seagate.ge'},
+    {name: 'Nato Surmanidze', role: 'Executive Fleet Operator', photo: 'img/team/nato.jpg?v=1', phone: '+995 577 75 00 52', email: 'n.surmanidze@seagate.ge'},
     {name: 'Lili Koridze', role: 'Executive Fleet Operator', photo: 'img/team/lili.jpg?v=lit', phone: '+995 574 53 02 02', email: 'l.koridze@seagate.ge'},
     {name: 'Tea Makharadze', role: 'Executive Fleet Operator', status: 'On leave', photo: 'img/team/tea.jpg?v=1', phone: '+995 577 40 03 23', email: 't.makharadze@seagate.ge'},
     {name: 'Nargiz Abashidze', role: 'Financial Manager', photo: 'img/team/nargiz.jpg?v=lit', phone: '+995 555 75 40 45', email: 'accounts@seagate.ge'},
@@ -281,6 +288,17 @@
       ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<div class="ph" aria-hidden="true">${p.slot ? '' : esc(p.name.split(' ').map(w => w[0]).join(''))}</div>`}
       <div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.role)}${p.status ? `<span class="away">${esc(p.status)}</span>` : ''}</div>${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}${p.phone || p.email ? `<p class="contact">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s+/g, ''))}">${esc(p.phone)}</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</p>` : ''}</div>
     </li>`).join('');
+
+  // Each team member slides in as they scroll into view: the row rises, then the photo grows in
+  const rows = [...document.querySelectorAll('#people li')];
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    rows.forEach(li => li.classList.add('pre'));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('show'); io.unobserve(e.target);
+    }), {rootMargin: '0px 0px -12% 0px', threshold: 0.2});
+    rows.forEach(li => io.observe(li));
+  }
 }
 </script>
 </body>
