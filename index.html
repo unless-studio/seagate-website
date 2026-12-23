@@ -46,7 +46,7 @@
 @keyframes glow{from{opacity:0}to{opacity:1}}
 @keyframes arrive{from{opacity:0;transform:translateY(22px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @media(max-width:760px){.ghero .c1{width:150vw;top:48%}.ghero .c3{height:60%;bottom:-25%}.ghero .base{flex-direction:column;align-items:center}}
-.qreveal{position:relative;height:220vh;background:#fff}
+.qreveal{position:relative;height:170vh;background:#fff}
 .qstage{position:sticky;top:0;height:100svh;overflow:hidden}
 .qreveal .band{position:absolute;inset:0;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:42.9svh}
 .bcerts{width:100%;max-width:var(--max);padding:0 var(--pad);color:#fff;opacity:var(--p3,0);transform:translateY(calc(24px - var(--p3,0) * 24px))}
@@ -176,8 +176,8 @@
       <div class="wrap">
         <figure class="qphoto"><img src="img/ceo.jpg" alt="Irakli Pharsenadze, CEO"></figure>
         <div>
-        <div class="tag">Why Georgian crew</div>
-        <blockquote class="qtext">“Georgian seafarers are <b>disciplined, qualified and loyal to the ship they serve</b>. They train to international standards, work in English and settle quickly into multinational crews. That is why our partners keep coming back. Now we are ready to bring the same reliability to new shipowners in Europe and the United&nbsp;States.”</blockquote>
+        <div class="tag">A word from our CEO</div>
+        <blockquote class="qtext">“Georgian seafarers are <b>disciplined, qualified and loyal to the ship they serve</b>. They train to international standards, work in English and settle quickly into multinational crews. That is why our partners keep coming&nbsp;back.”</blockquote>
         <cite>Irakli Pharsenadze, CEO of Georgian Sea Gate</cite>
         </div>
       </div>
@@ -185,7 +185,7 @@
   </div>
 </section>
 
-<section class="sec" id="figures" style="padding-bottom:0">
+<section class="sec" id="figures" style="padding-top:clamp(24px,4vw,56px);padding-bottom:0">
   <div class="wrap">
     <div class="stats" aria-label="Company figures">
       <div><b>2000<i>+</i></b><span>Seafarers employed</span></div>
@@ -346,7 +346,7 @@
   function draw() {
     const r = q.getBoundingClientRect();
     const raw = reduce ? 1 : clamp(-r.top / Math.max(1, q.offsetHeight - innerHeight));
-    const p1 = clamp(raw / .7), p2 = ease(clamp((raw - .08) / .22)), p3 = ease(clamp((raw - .62) / .33));
+    const p1 = clamp(raw / .88), p2 = ease(clamp((raw - .08) / .22)), p3 = ease(clamp((raw - .62) / .33));
     const lit = Math.round(p1 * words.length);
     words.forEach((w, i) => w.classList.toggle('on', i < lit));
     // blue curtain sweeps across the photo slot, then pulls away to the right uncovering the photo
