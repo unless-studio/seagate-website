@@ -46,7 +46,7 @@
 @keyframes glow{from{opacity:0}to{opacity:1}}
 @keyframes arrive{from{opacity:0;transform:translateY(22px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @media(max-width:760px){.ghero .c1{width:150vw;top:48%}.ghero .c3{height:60%;bottom:-25%}.ghero .base{flex-direction:column;align-items:center}}
-.qreveal{position:relative;height:280vh;background:#fff}
+.qreveal{position:relative;height:220vh;background:#fff}
 .qstage{position:sticky;top:0;height:100svh;overflow:hidden}
 .qreveal .band{position:absolute;inset:0;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:42.9svh}
 .bcerts{width:100%;max-width:var(--max);padding:0 var(--pad);color:#fff;opacity:var(--p3,0);transform:translateY(calc(24px - var(--p3,0) * 24px))}
@@ -62,8 +62,10 @@
 .bgrid b{display:block;font-weight:500;font-size:clamp(14px,1.1vw,16px)}
 .bgrid .by{display:block;font-size:clamp(13px,1vw,15px);color:#dbe9f8;margin-top:2px}
 @media(max-width:700px){.bhead p{font-size:19px}.bhead .btn{min-height:40px;padding:0 16px;font-size:14px}.bgrid{gap:10px}.bgrid .by{display:none}.bgrid b{font-size:12.5px}}
-.qreveal .band::before{background:radial-gradient(50% 60% at 20% 100%,#03468a,transparent 70%),radial-gradient(40% 50% at 85% 60%,#3d9eff,transparent 70%)}
-.qreveal .panel{position:absolute;left:0;right:0;top:0;height:78%;background:#fff;display:flex;align-items:center;text-align:center;transform:translateY(calc(var(--p3,0) * -45%));box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.certs{background:var(--blue);padding:clamp(80px,12vw,150px) 0;display:flex;justify-content:center}
+.certs .bcerts{opacity:1;transform:none}
+.certs::before{background:radial-gradient(50% 60% at 20% 100%,#03468a,transparent 70%),radial-gradient(40% 50% at 85% 60%,#3d9eff,transparent 70%)}
+.qreveal .panel{position:absolute;inset:0;background:#fff;display:flex;align-items:center;text-align:center}
 .qreveal .panel .wrap{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;text-align:left}
 .qphoto{position:relative;margin:0;height:min(62svh,640px);aspect-ratio:4/5;max-width:100%;border-radius:6px;overflow:hidden;background:var(--wash)}
 .qphoto img{width:100%;height:100%;object-fit:cover;object-position:center 100%;transform-origin:50% 100%;clip-path:inset(0 calc(100% - var(--co,1) * 100%) 0 0);transform:scale(calc(1.25 - var(--co,1) * .25))}
@@ -79,7 +81,7 @@
 .qreveal.still .qstage{position:relative;height:auto}
 .qreveal.still .panel{position:relative;height:auto;transform:none;padding:clamp(72px,10vw,140px) 0}
 .qreveal.still .band{position:relative;height:auto;padding:clamp(72px,10vw,140px) 0}
-@media(max-width:760px){.qreveal .band{padding-top:40.7svh}.qreveal .panel{height:74%}.qreveal .panel .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.qphoto{height:20svh}.qtext{max-width:none;font-size:clamp(21px,5.6vw,28px)}}
+@media(max-width:760px){.qreveal .panel .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.qphoto{height:20svh}.qtext{max-width:none;font-size:clamp(21px,5.6vw,28px)}}
 .cta.sea{position:relative;overflow:hidden;background:#0a2540}
 .cta.sea video,.cta.sea .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cta.sea::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,47,90,.82),rgba(5,102,200,.45))}
@@ -170,19 +172,6 @@
 
 <section class="qreveal" id="quote" aria-label="A word from our CEO">
   <div class="qstage">
-    <div class="band grad">
-      <div class="bcerts" aria-label="Certifications">
-        <div class="bhead">
-          <p>Certified and recognised by leading maritime authorities</p>
-          <a class="btn light" href="about.html#certificates">View certificates</a>
-        </div>
-        <div class="bgrid">
-          <div><div class="lg"><span class="ml">Classification Society<br>Maritime Lloyd</span></div><b>MLC 2006 compliance certificate</b><span class="by">Certified by Classification Society Maritime Lloyd</span></div>
-          <div><div class="lg"><img class="mta" src="img/mta.png" alt="Maritime Transport Agency of Georgia"></div><b>Recognition certificate for crewing</b><span class="by">Issued by the Maritime Transport Agency of Georgia</span></div>
-          <div><div class="lg"><img class="sai" src="img/sai.png" alt="Intertek SAI Global"></div><b>ISO 9001:2015 quality management</b><span class="by">Issued by Intertek SAI Global</span></div>
-        </div>
-      </div>
-    </div>
     <div class="panel">
       <div class="wrap">
         <figure class="qphoto"><img src="img/ceo.jpg" alt="Irakli Pharsenadze, CEO"></figure>
@@ -231,6 +220,20 @@
 
 
 
+
+<section class="certs grad" aria-label="Certifications">
+  <div class="bcerts" aria-label="Certifications">
+        <div class="bhead">
+          <p>Certified and recognised by leading maritime authorities</p>
+          <a class="btn light" href="about.html#certificates">View certificates</a>
+        </div>
+        <div class="bgrid">
+          <div><div class="lg"><span class="ml">Classification Society<br>Maritime Lloyd</span></div><b>MLC 2006 compliance certificate</b><span class="by">Certified by Classification Society Maritime Lloyd</span></div>
+          <div><div class="lg"><img class="mta" src="img/mta.png" alt="Maritime Transport Agency of Georgia"></div><b>Recognition certificate for crewing</b><span class="by">Issued by the Maritime Transport Agency of Georgia</span></div>
+          <div><div class="lg"><img class="sai" src="img/sai.png" alt="Intertek SAI Global"></div><b>ISO 9001:2015 quality management</b><span class="by">Issued by Intertek SAI Global</span></div>
+        </div>
+      </div>
+</section>
 
 </main>
 
@@ -343,7 +346,7 @@
   function draw() {
     const r = q.getBoundingClientRect();
     const raw = reduce ? 1 : clamp(-r.top / Math.max(1, q.offsetHeight - innerHeight));
-    const p1 = clamp(raw / .5), p2 = ease(clamp((raw - .08) / .22)), p3 = ease(clamp((raw - .62) / .33));
+    const p1 = clamp(raw / .7), p2 = ease(clamp((raw - .08) / .22)), p3 = ease(clamp((raw - .62) / .33));
     const lit = Math.round(p1 * words.length);
     words.forEach((w, i) => w.classList.toggle('on', i < lit));
     // blue curtain sweeps across the photo slot, then pulls away to the right uncovering the photo
